@@ -1,0 +1,47 @@
+plugins {
+  id 'application'
+  id 'org.openjfx.javafxplugin' version '0.1.0'
+  id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+javafx {
+    version = "21"
+    modules = [ 'javafx.controls', 'javafx.fxml' ]
+}
+
+application {
+    mainClass = 'org.openjfx.liquidwar'
+}
+
+task myJavadocs(type: Javadoc) {
+  source = sourceSets.main.allJava
+}
+
+configurations {
+  jaxDoclet
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+}
+
+task generateRestApiDocs(type: Javadoc) {
+  source = sourceSets.main.allJava
+  destinationDir = reporting.file("rest-api-docs")
+  options.docletpath = configurations.jaxDoclet.files.asType(List)
+  options.doclet = "com.lunatech.doclets.jax.jaxrs.JAXRSDoclet"
+  options.addStringOption("jaxrscontext", "http://localhost:8080/myapp")
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.withType(Javadoc) {
+    options.addStringOption('Xdoclint:none', '-quiet')
+    failOnError = false
+}
