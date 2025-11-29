@@ -1,0 +1,43 @@
+package org.openjfx.model;
+
+public class Board {
+    private Particle[][] tab;
+
+    public Board(int width, int height){
+        System.out.println("constructeru board");
+        this.tab =new Particle[width][height];
+    }
+
+    public Board(Particle[][] tab){
+        this.tab = tab;
+    }
+
+    public Particle getParticleAt(int x, int y){
+        if(x >=0 && x < getGridWidth() && y >=0 && y <getGridHeight()){
+            return tab[x][y];
+        }
+        return null;
+    }
+
+    public int getGridWidth(){
+        return tab.length;
+    }
+    
+    public int getGridHeight(){
+    if(tab != null && tab.length > 0){
+        return tab[0].length;
+    }else{
+        return 0;
+    }
+}
+    
+    public void setParticleAt(int x, int y, Particle particle){
+        if(x >= 0 && x < getGridWidth() && y >= 0 && y < getGridHeight()){
+            tab[x][y] = particle;
+        }
+    }
+    
+    public Particle[][] getGrid() {
+        return tab;
+    }
+}

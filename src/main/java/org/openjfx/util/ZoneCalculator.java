@@ -1,8 +1,8 @@
 package org.openjfx.util;
 
+import org.openjfx.model.Board;
 import org.openjfx.model.Color;
 import org.openjfx.model.Particle;
-import org.openjfx.view.Board;
 
 public class ZoneCalculator {
     private Board board;
@@ -11,12 +11,14 @@ public class ZoneCalculator {
 
     public ZoneCalculator(Board board){
         this.board = board;
-        this.visited= new boolean[(int)board.getWidth()][(int)board.getHeight()];
+        this.visited= new boolean[board.getGridWidth()][board.getGridHeight()];
+        System.out.println("zonecalcutaor");
     }
 
     
     //DFS pour parcourir la grille
     public int zoneSize(int x, int y){
+        System.out.println("zonesize");
         try{
             resetVisits();
             currentSize = 0;
@@ -30,7 +32,7 @@ public class ZoneCalculator {
             explore(x, y, teamColor);
             
             return currentSize;
-        }catch(ArrayIndexOutOfBoundsException e){
+        }catch(Exception e){
             e.printStackTrace();
             return 0;
         }
@@ -38,9 +40,10 @@ public class ZoneCalculator {
     }
     
     private void explore(int x, int y, Color teamColor) {
+        System.out.println("explore");
         visited[x][y] = true; //case actuelle
         currentSize++;
-        
+        System.out.println("taille actuelle : " + currentSize);
         //haut,bas,gauche,droite
         int[] dx = {-1,1,0,0};
         int[] dy = {0,0,-1,1};
@@ -58,7 +61,7 @@ public class ZoneCalculator {
     }
 
     private boolean isValidPosition(int x, int y){ //sommes-nous dans les limites du plateau
-        return x >=0 && y >=0 && x <board.getWidth() && y <board.getHeight();
+        return x >=0 && y >=0 && x <board.getGridWidth() && y <board.getGridHeight();
     }
     
     private boolean isSameColor(int x, int y, Color teamColor){ //compare la couleur de la case sur laquelle on se trouve à celle en paramètre
@@ -68,12 +71,12 @@ public class ZoneCalculator {
     
     private Color getColorAt(int x, int y){
         Particle particle = board.getParticleAt(x, y);
-        return particle != null ? particle.color : null;
+        return particle!= null? particle.color :null;
     }
     
     private void resetVisits(){
-        for(int x = 0; x <board.getWidth(); x++){
-            for(int y = 0; y <board.getHeight(); y++){
+        for(int x = 0; x <board.getGridWidth(); x++){
+            for(int y = 0; y <board.getGridHeight(); y++){
                 visited[x][y] = false;
             }
         }
