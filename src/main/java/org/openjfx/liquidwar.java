@@ -1,9 +1,27 @@
 package org.openjfx;
 
-public class liquidwar {
-    
-    public static void main(String[] args){
-        System.out.println("Hello");
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
+
+public class LiquidWar extends Application{
+    @Override
+    public void start(Stage primaryStage){
+        Label label = new Label("coucou Thu Anh");
+        
+        StackPane root = new StackPane();
+        root.getChildren().add(label);
+        
+        Scene scene = new Scene(root, 400, 400);
+        primaryStage.setTitle("Liquid War");
+        primaryStage.setScene(scene);
+        primaryStage.show();
     }
 
+    public static void main(String[] args){
+        System.out.println("Hello");
+        launch(args);
+    }
 }
