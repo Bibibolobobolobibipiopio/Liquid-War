@@ -4,6 +4,7 @@ import java.util.Random;
 
 import org.openjfx.model.Color;
 import org.openjfx.model.Particle;
+import org.openjfx.util.ZoneCalculator;
 import org.openjfx.view.Board;
 
 import javafx.application.Application;
@@ -29,6 +30,13 @@ public class LiquidWar extends Application{
             }
         }
         Board board = new Board(test);
+
+        //teste DFS
+        ZoneCalculator zoneCalc = new ZoneCalculator(board);
+    
+        int taille = zoneCalc.zoneSize(0, 0);
+        System.out.println("taille : " + taille);
+
         StackPane root = new StackPane();
         root.getChildren().add(board);
         root.setMinSize(400, 400);
@@ -42,7 +50,6 @@ public class LiquidWar extends Application{
     }
 
     public static void main(String[] args){
-        System.out.println("Hello");
         try {
             launch(args);
         } catch (Exception e) {

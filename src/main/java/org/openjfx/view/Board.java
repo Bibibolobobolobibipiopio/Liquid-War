@@ -6,7 +6,7 @@ import javafx.scene.layout.GridPane;
 
 public class Board extends GridPane{
 
-    Particle tab[][];
+    public Particle tab[][];
 
     public Board(Particle tab[][]){
         this.tab = tab;
@@ -22,4 +22,22 @@ public class Board extends GridPane{
         }
     }
     
+    public Particle getParticleAt(int x, int y){
+        if(x >=0 && x < getGridWidth() && y >=0 && y <getGridHeight()){
+            return tab[x][y];
+        }
+        return null;
+    }
+
+    public int getGridWidth(){
+        return tab.length;
+    }
+    
+    public int getGridHeight(){
+        if(tab != null && tab.length >0){
+            return tab[0].length;
+        }else{
+            return 0;
+        }
+    }
 }
