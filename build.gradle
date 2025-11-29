@@ -14,7 +14,7 @@ javafx {
 }
 
 application {
-    mainClass = 'org.openjfx.liquidwar'
+    mainClass = 'org.openjfx.LiquidWar'
 }
 
 task myJavadocs(type: Javadoc) {
