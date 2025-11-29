@@ -35,6 +35,7 @@ public class Board extends GridPane{
     
     public int getGridHeight(){
         if(tab != null && tab.length >0){
+            System.out.println("tab pas null");
             return tab[0].length;
         }else{
             return 0;

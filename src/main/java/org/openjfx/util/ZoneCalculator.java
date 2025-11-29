@@ -17,22 +17,27 @@ public class ZoneCalculator {
     
     //DFS pour parcourir la grille
     public int zoneSize(int x, int y){
-        resetVisits();
-        currentSize = 0;
-        
-        Color teamColor = getColorAt(x,y); //on récupère la couleur de l'équipe pour laquelle ob veut calculer la taille
-        if(teamColor == null){
+        try{
+            resetVisits();
+            currentSize = 0;
+            
+            Color teamColor = getColorAt(x,y); //on récupère la couleur de l'équipe pour laquelle ob veut calculer la taille
+            if(teamColor == null){
+                return 0;
+            }
+            
+            //appel récursif
+            explore(x, y, teamColor);
+            
+            return currentSize;
+        }catch(ArrayIndexOutOfBoundsException e){
+            e.printStackTrace();
             return 0;
         }
         
-        //appel récursif
-        explore(x, y, teamColor);
-        
-        return currentSize;
     }
     
     private void explore(int x, int y, Color teamColor) {
-        System.out.println("explorer");
         visited[x][y] = true; //case actuelle
         currentSize++;
         
@@ -46,10 +51,7 @@ public class ZoneCalculator {
             int newY = y+dy[i];
             
             //si le voisin est dans les limites du plateau, qu'il n'a jamais été visité et qu'il est de la même couleur
-            if (isValidPosition(newX, newY) && 
-                !visited[newX][newY] && 
-                isSameColor(newX, newY, teamColor)) {
-                
+            if(isValidPosition(newX, newY) && !visited[newX][newY] && isSameColor(newX, newY, teamColor)){ 
                 explore(newX, newY, teamColor);
             }
         }
@@ -66,8 +68,6 @@ public class ZoneCalculator {
     
     private Color getColorAt(int x, int y){
         Particle particle = board.getParticleAt(x, y);
-        System.out.println("particule : " + particle);
-        System.out.println("couleur de la particule : " + particle.color);
         return particle != null ? particle.color : null;
     }
     

@@ -31,12 +31,6 @@ public class LiquidWar extends Application{
         }
         Board board = new Board(test);
 
-        //teste DFS
-        ZoneCalculator zoneCalc = new ZoneCalculator(board);
-    
-        int taille = zoneCalc.zoneSize(0, 0);
-        System.out.println("taille : " + taille);
-
         StackPane root = new StackPane();
         root.getChildren().add(board);
         root.setMinSize(400, 400);
@@ -47,6 +41,12 @@ public class LiquidWar extends Application{
         primaryStage.setTitle("Liquid War");
         primaryStage.setScene(scene);
         primaryStage.show();
+
+        //teste DFS
+        ZoneCalculator zoneCalc = new ZoneCalculator(board);
+    
+        int taille = zoneCalc.zoneSize(0, 0);
+        System.out.println("taille : " + taille);
     }
 
     public static void main(String[] args){
