@@ -1,4 +1,6 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openjfx.model.Board;
@@ -52,5 +54,11 @@ public class ZoneCalculatorTest {
         
         size = calc.zoneSize(10, 10);
         assertEquals(0, size);
+    }
+
+    @Test
+    public void testAreInSameZone(){
+        board.setParticleAt(5, 5, new Particle(Color.RED));
+        assertTrue(calc.areInSameZone(5, 5, 5,5));
     }
 }

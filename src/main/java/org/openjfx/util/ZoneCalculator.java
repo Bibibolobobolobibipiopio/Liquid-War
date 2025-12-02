@@ -81,4 +81,16 @@ public class ZoneCalculator {
             }
         }
     }
+
+    public boolean areInSameZone(int x1, int y1, int x2, int y2){
+        Color c1 = getColorAt(x1, y1);
+        Color c2 = getColorAt(x2, y2);
+
+        if(c1==null || c2 == null || c1 != c2){ //si pas de la meme couleur ou case vide
+            return false;
+        }
+
+        zoneSize(x1, y1); //explore a partir de x1 y1
+        return visited[x2][y2]; //verifie si on a croisé x2 y2
+    }
 }
