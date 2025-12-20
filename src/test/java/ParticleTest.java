@@ -7,6 +7,6 @@ public class ParticleTest{
     @Test
     public void testCreateParticle(){
         Particle p = new Particle(Color.BLUE);
-        assertEquals(Color.BLUE, p.color);
+        assertEquals(Color.BLUE, p.getColor());
     }
 }

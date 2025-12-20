@@ -17,7 +17,7 @@ public class ParticleView extends StackPane{
         if(model == null){
             setStyle("-fx-background-color: #ffffffff;");
         } else {
-            setStyle("-fx-background-color: " + model.color.hex + ";");
+            setStyle("-fx-background-color: " + model.getColor().hex + ";");
         }
     }
 
