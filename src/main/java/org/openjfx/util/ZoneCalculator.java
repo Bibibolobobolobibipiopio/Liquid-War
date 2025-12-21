@@ -71,7 +71,7 @@ public class ZoneCalculator {
     
     private Color getColorAt(int x, int y){
         Particle particle = board.getParticleAt(x, y);
-        return particle!= null? particle.color :null;
+        return particle!= null? particle.getColor() :null;
     }
     
     private void resetVisits(){

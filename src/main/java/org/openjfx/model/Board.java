@@ -17,7 +17,8 @@ public class Board {
             && y >= 0 && y < getGridHeight();
     }
 
-    private Color getColorAt(int x, int y){
+    public Color getColorAt(int x, int y){
+        if(tab[x][y] == null) return null;
         return tab[x][y].getColor();
     }
 

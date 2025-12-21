@@ -36,9 +36,34 @@ public class Gradient{
         // updateNeighbors(0, cursorX, cursorY);
         score[cursorX][cursorY] = 0;
         visited[cursorX][cursorY] = true;
+
+        //faudrait voir quel ordre faire par convention
+        int dX[] = {-1, 0, 1, 0};
+        int dY[] = {0, 1, 0, -1};
      
         ArrayList<Position> list = new ArrayList<>();
         //bfs
+        list.add(new Position(cursorX, cursorY));
+
+        int currentScore = 0;
+        while(!list.isEmpty()){
+            
+            Position tmp = list.removeFirst();
+
+            for(int i = 0; i < 4; i++){
+                int newX = tmp.i() + dX[i];
+                int newY = tmp.j() + dY[i];
+
+                if(board.isInBounds(newX, newY)){
+                    list.add(new Position(newX, newY));
+                    visited[newX][newY] = true;
+                    if(board.getColorAt(newX, newY) != null && board.getColorAt(newX, newY) == this.color){
+                        score[newX][newY] = currentScore + 1;
+                    }
+                }
+            }
+            currentScore++;
+        }
         
     }
 
@@ -81,10 +106,10 @@ public class Gradient{
 
     }
 
-    public static void main(String[] args) {
+    // public static void main(String[] args) {
         
-        print_test();
-    }
+    //     print_test();
+    // }
 
 
 
