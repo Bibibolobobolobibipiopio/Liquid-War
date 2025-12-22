@@ -22,7 +22,7 @@ public class BoardView extends GridPane{
             for(int y = 0; y < board.getGridHeight(); y++){
                 Particle p = board.getParticleAt(x, y);
                 ParticleView v = new ParticleView(p);
-                this.add(v, x, y);
+                this.add(v, y, x);
             }
         }
     }
