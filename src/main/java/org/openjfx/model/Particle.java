@@ -2,14 +2,51 @@ package org.openjfx.model;
 
 public class Particle{
 
+    //valeurs STC
+    //un MAX_ENERGY à voir
+    public static int START_ENERGY = 100;
+    public static int TRANSFERABLE_ENERGY = 5;     //qté d'énergie transférable en une update de jeu?
+    public static int MIN_ENERGY = 15;            //qté à atteindre pour se faire convertir
+
     private Color color;
+    private int energy;
 
     public Particle(Color color){
         this.color = color;
+        this.energy = START_ENERGY;
+    }
+
+    public Particle(Color color, int energy){
+        this.color = color;
+        this.energy = energy;
+    }
+
+    //les 3 fonctions suivantes considère qu'on a déjà vérif la couleur de la target
+    public void attack(Particle target){
+        this.energy += TRANSFERABLE_ENERGY;
+        target.energy -= TRANSFERABLE_ENERGY;
+        convert(target);
+    }
+
+    public void regen(Particle target){
+        if(this.energy > MIN_ENERGY){
+            target.energy += TRANSFERABLE_ENERGY;
+            this.energy -= TRANSFERABLE_ENERGY;
+        }
+    }
+
+    private void convert(Particle target){
+        if(target.energy <= MIN_ENERGY){
+            target.color = this.color;
+        }
     }
 
     public Color getColor(){
         return this.color;
+    }
+
+    public int getEnergy() {
+        return energy;
     }
     
 }
