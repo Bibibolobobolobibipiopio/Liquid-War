@@ -2,9 +2,13 @@ package org.openjfx.model;
 
 public class Board {
     private Particle[][] tab;
+    private int width;
+    private int height;
 
     public Board(int width, int height){
         System.out.println("constructeru board");
+        this.width = width;
+        this.height = height;
         this.tab =new Particle[width][height];
     }
 
