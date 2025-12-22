@@ -11,13 +11,13 @@ public class ParticleView extends StackPane{
     Particle model;
     
     ParticleView(Particle model){
-        setMinSize(1, 1);
-        setMaxSize(1, 1);
+        setMinSize(10, 10);
+        setMaxSize(10, 10);
         this.model = model;
         if(model == null){
             setStyle("-fx-background-color: #ffffffff;");
         } else {
-            setStyle("-fx-background-color: " + model.color.hex + ";");
+            setStyle("-fx-background-color: " + model.getColor().hex + ";");
         }
     }
 
