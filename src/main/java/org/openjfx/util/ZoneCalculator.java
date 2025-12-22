@@ -12,13 +12,11 @@ public class ZoneCalculator {
     public ZoneCalculator(Board board){
         this.board = board;
         this.visited= new boolean[board.getGridWidth()][board.getGridHeight()];
-        System.out.println("zonecalcutaor");
     }
 
     
     //DFS pour parcourir la grille
     public int zoneSize(int x, int y){
-        System.out.println("zonesize");
         try{
             resetVisits();
             currentSize = 0;
