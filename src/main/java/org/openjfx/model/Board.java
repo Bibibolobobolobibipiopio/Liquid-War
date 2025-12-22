@@ -21,6 +21,10 @@ public class Board {
             && y >= 0 && y < getGridHeight();
     }
 
+    public boolean isAvailable(int x, int y){
+        return this.getParticleAt(x, y) == null;
+    }
+
     public Color getColorAt(int x, int y){
         if(tab[x][y] == null) return null;
         return tab[x][y].getColor();
