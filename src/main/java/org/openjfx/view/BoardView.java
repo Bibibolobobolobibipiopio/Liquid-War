@@ -14,8 +14,8 @@ public class BoardView extends GridPane{
     }
 
     private void initialiseBoard(){
-        setMinSize(400, 400);
-        setMaxSize(400, 400);
+        setMinSize(board.getGridWidth() * 10, board.getGridHeight() * 10);
+        setMaxSize(board.getGridWidth() * 10, board.getGridHeight() * 10);
         // setAlignment(Pos.CENTER);
         setGridLinesVisible(true);
         for(int x = 0; x < board.getGridWidth(); x++){

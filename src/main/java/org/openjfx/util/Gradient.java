@@ -18,6 +18,7 @@ public class Gradient{
     public Gradient(Board board, Color color){
         this.board = board;
         this.visited= new boolean[board.getGridWidth()][board.getGridHeight()];
+        this.score = new int[board.getGridWidth()][board.getGridHeight()];
         this.color = color;
         this.cursorX = board.getGridWidth()/2;
         this.cursorY = board.getGridHeight()/2;
@@ -26,10 +27,13 @@ public class Gradient{
     public Gradient(Board board, Color color, int x, int y){
         this.board = board;
         this.visited= new boolean[board.getGridWidth()][board.getGridHeight()];
+        this.score = new int[board.getGridWidth()][board.getGridHeight()];
         this.color = color;
         this.cursorX = x;
         this.cursorY = y;
     }
+
+    record Pair<Position, Integer>(Position pos, Integer sco){}
 
     private void getGradient(){
         reset();
@@ -41,28 +45,33 @@ public class Gradient{
         int dX[] = {-1, 0, 1, 0};
         int dY[] = {0, 1, 0, -1};
      
-        ArrayList<Position> list = new ArrayList<>();
+        ArrayList<Pair<Position, Integer>> list = new ArrayList<>();
         //bfs
-        list.add(new Position(cursorX, cursorY));
+        // list.add(new Position(cursorX, cursorY), 0);
+        list.add(new Pair<Position,Integer>(new Position(cursorX, cursorY), 0));
 
         int currentScore = 0;
         while(!list.isEmpty()){
             
-            Position tmp = list.removeFirst();
+            Pair tmp = list.removeFirst();
+            Position pos = (Position)tmp.pos();
+            currentScore = (int)tmp.sco;
 
             for(int i = 0; i < 4; i++){
-                int newX = tmp.i() + dX[i];
-                int newY = tmp.j() + dY[i];
+                int newX = pos.i() + dX[i];
+                int newY = pos.j() + dY[i];
 
                 if(board.isInBounds(newX, newY)){
-                    list.add(new Position(newX, newY));
-                    visited[newX][newY] = true;
-                    if(board.getColorAt(newX, newY) != null && board.getColorAt(newX, newY) == this.color){
-                        score[newX][newY] = currentScore + 1;
+                    if(!visited[newX][newY]){
+                        list.add(new Pair<Position,Integer>(new Position(newX, newY), currentScore + 1));
+                        visited[newX][newY] = true;
+                        if(board.getColorAt(newX, newY) != null && board.getColorAt(newX, newY) == this.color){
+                            score[newX][newY] = currentScore + 1;
+                        }
                     }
                 }
             }
-            currentScore++;
+            // currentScore++;
         }
         
     }
@@ -102,8 +111,18 @@ public class Gradient{
         }
     }
 
-    public static void print_test(){
-
+    public void print_test(){
+        getGradient();
+        for(int i = 0; i < board.getGridWidth(); i++){
+            for(int j = 0; j < board.getGridHeight(); j++){
+                if(score[i][j] != Integer.MAX_VALUE){
+                    System.out.print(score[i][j] + " ");
+                } else {
+                    System.out.print("M ");
+                }
+            }
+            System.out.println("");
+        }
     }
 
     // public static void main(String[] args) {
