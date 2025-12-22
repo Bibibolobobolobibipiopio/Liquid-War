@@ -22,6 +22,7 @@ public class Gradient{
         this.color = color;
         this.cursorX = board.getGridWidth()/2;
         this.cursorY = board.getGridHeight()/2;
+        getGradient();
     }
 
     public Gradient(Board board, Color color, int x, int y){
@@ -31,6 +32,7 @@ public class Gradient{
         this.color = color;
         this.cursorX = x;
         this.cursorY = y;
+        getGradient();
     }
 
     record Pair<Position, Integer>(Position pos, Integer sco){}
@@ -71,7 +73,6 @@ public class Gradient{
                     }
                 }
             }
-            // currentScore++;
         }
         
     }
@@ -112,7 +113,6 @@ public class Gradient{
     }
 
     public void print_test(){
-        getGradient();
         for(int i = 0; i < board.getGridWidth(); i++){
             for(int j = 0; j < board.getGridHeight(); j++){
                 if(score[i][j] != Integer.MAX_VALUE){
@@ -125,10 +125,17 @@ public class Gradient{
         }
     }
 
-    // public static void main(String[] args) {
-        
-    //     print_test();
-    // }
+    public Board getBoard(){
+        return this.board;
+    }
+
+    public Color getColor(){
+        return this.color;
+    }
+
+    public int[][] getScore(){
+        return this.score;
+    }
 
 
 

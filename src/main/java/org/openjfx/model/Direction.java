@@ -14,19 +14,19 @@ public enum Direction {
     NORTH_EAST(1,1),
     NORTH_NORTH_EAST(1,2);
 
-    private final double x;
-    private final double y;
+    private final int x;
+    private final int y;
 
-    Direction(double x, double y) {
+    Direction(int x, int y) {
         this.x = x;
         this.y = y;
     }
 
-    public double getX(){
+    public int getX(){
         return x;
     }
 
-    public double getY(){
+    public int getY(){
         return y;
     }
 }
