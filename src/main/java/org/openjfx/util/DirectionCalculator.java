@@ -20,17 +20,22 @@ public class DirectionCalculator {
         for(Direction dir : Direction.values()){
             int newX = x+dir.getX();
             int newY = y+dir.getY();
+
+            if(newX < 0 || newX >=gradient.length || newY <0 || newY >=gradient[0].length){
+                interests.put(dir, InterestLevel.IMPOSSIBLE);
+                continue;
+            }
             
             int neighborScore = gradient[newX][newY];
             
             //on détermine le level of interest
             if(dir ==mainDir && neighborScore != Integer.MAX_VALUE){
                 interests.put(dir, InterestLevel.MAIN);
-            }else if(neighborScore < currentScore){
+            }else if(neighborScore <currentScore){
                 interests.put(dir, InterestLevel.GOOD);
-            } else if (neighborScore == currentScore) {
+            }else if(neighborScore ==currentScore){
                 interests.put(dir, InterestLevel.ACCEPTABLE);
-            } else {
+            }else{
                 interests.put(dir, InterestLevel.IMPOSSIBLE);
             }
         }
@@ -49,7 +54,7 @@ public class DirectionCalculator {
             if(newX >=0 && newX <gradient.length && newY >=0 && newY <gradient[0].length){
                 int score =gradient[newX][newY];
                 //onn update si le score est meilleur et si c'est accessible
-                if (score <bestScore && score !=Integer.MAX_VALUE){
+                if(score <bestScore && score !=Integer.MAX_VALUE){
                     bestScore =score;
                     bestDir =dir;
                 }

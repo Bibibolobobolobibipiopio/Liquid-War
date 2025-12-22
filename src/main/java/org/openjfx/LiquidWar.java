@@ -5,6 +5,7 @@ import java.util.Random;
 import org.openjfx.model.Board;
 import org.openjfx.model.Color;
 import org.openjfx.model.Particle;
+import org.openjfx.util.Fighter;
 import org.openjfx.util.Gradient;
 import org.openjfx.util.ZoneCalculator;
 import org.openjfx.view.BoardView;
@@ -20,7 +21,7 @@ public class LiquidWar extends Application{
         // Label label = new Label("coucou Thu Anh");
         System.out.println("start");
         try{
-            Board test = new Board(20,20);
+            Board test = new Board(10,10);
             System.out.println("board");
             for(int x = 0; x < test.getGridWidth(); x++){
                 for(int y = 0; y < test.getGridHeight(); y++){
@@ -34,7 +35,6 @@ public class LiquidWar extends Application{
                 }
             }
             BoardView board = new BoardView(test);
-            System.out.println("board view");
 
             StackPane root = new StackPane();
             root.getChildren().add(board);
@@ -47,20 +47,24 @@ public class LiquidWar extends Application{
             primaryStage.setTitle("Liquid War");
             primaryStage.setScene(scene);
             primaryStage.show();
-                        System.out.println("scene");
 
             //teste DFS
             ZoneCalculator zoneCalc = new ZoneCalculator(test);
-            System.out.println("zone calcS");
             Gradient gradRed = new Gradient(test, Color.RED);
+            Fighter thuanh = new Fighter(test);
+
+            System.out.println("avant move:");
+            printBoard(test);
+            thuanh.moveFighter(1, 1, gradRed);
+            System.out.println("après move:");
+            printBoard(test);
             // Gradient gradGreen = new Gradient(test, Color.GREEN);
             // Gradient gradBlue = new Gradient(test, Color.BLUE);
         
             int taille = zoneCalc.zoneSize(0, 0);
-            System.out.println("taille : " + taille);
 
-            System.out.println("---------------- RED TEAM GRADIENT ----------------");
-            gradRed.print_test();
+            //System.out.println("---------------- RED TEAM GRADIENT ----------------");
+            //gradRed.print_test();
             // System.out.println("---------------- GREEN TEAM GRADIENT ----------------");
             // gradBlue.print_test();
             // System.out.println("---------------- BLUE TEAM GRADIENT ----------------");
@@ -68,6 +72,16 @@ public class LiquidWar extends Application{
 
         }catch(Exception e){
             e.printStackTrace();
+        }
+    }
+
+    private static void printBoard(Board board){
+        for(int i= 0; i<board.getGridHeight(); i++){
+            for(int j = 0;j < board.getGridWidth(); j++){
+                var p = board.getParticleAt(i, j);
+                System.out.print(p == null ? "." : p.getColor().name().charAt(0));
+            }
+            System.out.println();
         }
     }
 
