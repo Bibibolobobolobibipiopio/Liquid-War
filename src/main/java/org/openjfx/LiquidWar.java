@@ -5,6 +5,7 @@ import java.util.Random;
 import org.openjfx.model.Board;
 import org.openjfx.model.Color;
 import org.openjfx.model.Particle;
+import org.openjfx.util.Gradient;
 import org.openjfx.util.ZoneCalculator;
 import org.openjfx.view.BoardView;
 
@@ -19,7 +20,7 @@ public class LiquidWar extends Application{
         // Label label = new Label("coucou Thu Anh");
         System.out.println("start");
         try{
-            Board test = new Board(400,400);
+            Board test = new Board(20,20);
             System.out.println("board");
             for(int x = 0; x < test.getGridWidth(); x++){
                 for(int y = 0; y < test.getGridHeight(); y++){
@@ -38,6 +39,7 @@ public class LiquidWar extends Application{
             StackPane root = new StackPane();
             root.getChildren().add(board);
             root.setMinSize(400, 400);
+            root.setMaxSize(400, 400);
             board.setStyle("-fx-background-color: #ff007bff;");
             root.setStyle("-fx-background-color: #000000ff;");
 
@@ -47,13 +49,23 @@ public class LiquidWar extends Application{
             primaryStage.show();
                         System.out.println("scene");
 
-
             //teste DFS
             ZoneCalculator zoneCalc = new ZoneCalculator(test);
             System.out.println("zone calcS");
+            Gradient gradRed = new Gradient(test, Color.RED);
+            // Gradient gradGreen = new Gradient(test, Color.GREEN);
+            // Gradient gradBlue = new Gradient(test, Color.BLUE);
         
             int taille = zoneCalc.zoneSize(0, 0);
             System.out.println("taille : " + taille);
+
+            System.out.println("---------------- RED TEAM GRADIENT ----------------");
+            gradRed.print_test();
+            // System.out.println("---------------- GREEN TEAM GRADIENT ----------------");
+            // gradBlue.print_test();
+            // System.out.println("---------------- BLUE TEAM GRADIENT ----------------");
+            // gradGreen.print_test();
+
         }catch(Exception e){
             e.printStackTrace();
         }

@@ -16,6 +16,16 @@ public class Board {
         this.tab = tab;
     }
 
+    public boolean isInBounds(int x, int y){
+        return x >= 0 && x < getGridWidth()
+            && y >= 0 && y < getGridHeight();
+    }
+
+    public Color getColorAt(int x, int y){
+        if(tab[x][y] == null) return null;
+        return tab[x][y].getColor();
+    }
+
     public Particle getParticleAt(int x, int y){
         if(x >=0 && x < getGridWidth() && y >=0 && y <getGridHeight()){
             return tab[x][y];
