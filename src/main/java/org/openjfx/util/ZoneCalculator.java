@@ -38,10 +38,9 @@ public class ZoneCalculator {
     }
     
     private void explore(int x, int y, Color teamColor) {
-        System.out.println("explore");
         visited[x][y] = true; //case actuelle
         currentSize++;
-        System.out.println("taille actuelle : " + currentSize);
+        //System.out.println("taille actuelle : " + currentSize);
         //haut,bas,gauche,droite
         int[] dx = {-1,1,0,0};
         int[] dy = {0,0,-1,1};

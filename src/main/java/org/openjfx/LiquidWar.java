@@ -19,10 +19,46 @@ public class LiquidWar extends Application{
     @Override
     public void start(Stage primaryStage){
         // Label label = new Label("coucou Thu Anh");
-        System.out.println("start");
         try{
-            Board test = new Board(10,10);
-            System.out.println("board");
+            Board test = new Board(20,20);
+
+            test.addWall(16, 2);
+            test.addWall(16, 3);
+            test.addWall(16, 4);
+            test.addWall(16, 5);
+            test.addWall(16, 6);
+
+            test.addWall(8, 2);
+            test.addWall(8, 3);
+            test.addWall(8, 4);
+
+            test.addWall(11, 5);
+            test.addWall(11, 6);
+
+            test.addWall(4, 15);
+            test.addWall(5, 15);
+            test.addWall(6, 15);
+            test.addWall(7, 15);
+            test.addWall(8, 15);
+
+            for(int i = 0; i < test.getGridWidth(); i++){
+            test.addWall(i, 0);
+            test.addWall(i, test.getGridHeight() - 1);
+        }
+
+        for(int x = 0; x < test.getGridWidth(); x++){
+            for(int y = 0; y < test.getGridHeight(); y++){
+                if(!test.isWall(x, y)){
+                    Random r = new Random();
+                    int n = r.nextInt(4);
+                    if(n == 3){
+                        test.setParticleAt(x, y, null);
+                    } else {
+                        test.setParticleAt(x, y, new Particle(Color.values()[n]));
+                    }
+                }
+            }
+        }
             for(int x = 0; x < test.getGridWidth(); x++){
                 for(int y = 0; y < test.getGridHeight(); y++){
                     Random r = new Random();
@@ -53,11 +89,6 @@ public class LiquidWar extends Application{
             Gradient gradRed = new Gradient(test, Color.RED);
             Fighter thuanh = new Fighter(test);
 
-            System.out.println("avant move:");
-            printBoard(test);
-            thuanh.moveFighter(1, 1, gradRed);
-            System.out.println("après move:");
-            printBoard(test);
             // Gradient gradGreen = new Gradient(test, Color.GREEN);
             // Gradient gradBlue = new Gradient(test, Color.BLUE);
         
@@ -72,16 +103,6 @@ public class LiquidWar extends Application{
 
         }catch(Exception e){
             e.printStackTrace();
-        }
-    }
-
-    private static void printBoard(Board board){
-        for(int i= 0; i<board.getGridHeight(); i++){
-            for(int j = 0;j < board.getGridWidth(); j++){
-                var p = board.getParticleAt(i, j);
-                System.out.print(p == null ? "." : p.getColor().name().charAt(0));
-            }
-            System.out.println();
         }
     }
 
