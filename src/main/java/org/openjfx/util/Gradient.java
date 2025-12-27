@@ -3,7 +3,7 @@ package org.openjfx.util;
 import java.util.ArrayList;
 
 import org.openjfx.model.Board;
-import org.openjfx.model.Color;
+import org.openjfx.model.TeamColor;
 import org.openjfx.model.Position;
 
 public class Gradient{
@@ -11,11 +11,11 @@ public class Gradient{
     private Board board;
     private boolean[][] visited;
     private int[][] score;
-    private Color color;
+    private TeamColor color;
     private int cursorX;    //on admet pour l'instant que le curseur pointe sur un seul pixel
     private int cursorY;    //on verra si on fait des cibles plus grandes
 
-    public Gradient(Board board, Color color){
+    public Gradient(Board board, TeamColor color){
         this.board = board;
         this.visited= new boolean[board.getGridWidth()][board.getGridHeight()];
         this.score = new int[board.getGridWidth()][board.getGridHeight()];
@@ -25,7 +25,7 @@ public class Gradient{
         getGradient();
     }
 
-    public Gradient(Board board, Color color, int x, int y){
+    public Gradient(Board board, TeamColor color, int x, int y){
         this.board = board;
         this.visited= new boolean[board.getGridWidth()][board.getGridHeight()];
         this.score = new int[board.getGridWidth()][board.getGridHeight()];

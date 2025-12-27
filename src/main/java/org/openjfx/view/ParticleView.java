@@ -1,6 +1,8 @@
 package org.openjfx.view;
 
 
+import org.openjfx.model.TeamColor;
+
 import org.openjfx.model.Particle;
 
 import javafx.scene.layout.StackPane;
@@ -17,12 +19,8 @@ public class ParticleView extends StackPane{
         if(model == null){
             setStyle("-fx-background-color: #ffffffff;");
         } else {
-            setStyle("-fx-background-color: " + model.getColor().hex + ";");
+            setStyle(TeamColor.renderedColor(model.getColor().hex, model.getEnergy()));
         }
-    }
-
-    void render(){
-        
     }
 
 }

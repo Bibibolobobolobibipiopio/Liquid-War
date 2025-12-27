@@ -8,15 +8,15 @@ public class Particle{
     public static int TRANSFERABLE_ENERGY = 5;     //qté d'énergie transférable en une update de jeu?
     public static int MIN_ENERGY = 15;            //qté à atteindre pour se faire convertir
 
-    private Color color;
+    private TeamColor color;
     private int energy;
 
-    public Particle(Color color){
+    public Particle(TeamColor color){
         this.color = color;
         this.energy = START_ENERGY;
     }
 
-    public Particle(Color color, int energy){
+    public Particle(TeamColor color, int energy){
         this.color = color;
         this.energy = energy;
     }
@@ -41,7 +41,7 @@ public class Particle{
         }
     }
 
-    public Color getColor(){
+    public TeamColor getColor(){
         return this.color;
     }
 

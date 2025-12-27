@@ -1,7 +1,7 @@
 package org.openjfx.util;
 
 import org.openjfx.model.Board;
-import org.openjfx.model.Color;
+import org.openjfx.model.TeamColor;
 import org.openjfx.model.Particle;
 
 public class ZoneCalculator {
@@ -21,7 +21,7 @@ public class ZoneCalculator {
             resetVisits();
             currentSize = 0;
             
-            Color teamColor = getColorAt(x,y); //on récupère la couleur de l'équipe pour laquelle ob veut calculer la taille
+            TeamColor teamColor = getColorAt(x,y); //on récupère la couleur de l'équipe pour laquelle ob veut calculer la taille
             if(teamColor == null){
                 return 0;
             }
@@ -37,7 +37,7 @@ public class ZoneCalculator {
         
     }
     
-    private void explore(int x, int y, Color teamColor) {
+    private void explore(int x, int y, TeamColor teamColor) {
         System.out.println("explore");
         visited[x][y] = true; //case actuelle
         currentSize++;
@@ -62,12 +62,12 @@ public class ZoneCalculator {
         return x >=0 && y >=0 && x <board.getGridWidth() && y <board.getGridHeight();
     }
     
-    private boolean isSameColor(int x, int y, Color teamColor){ //compare la couleur de la case sur laquelle on se trouve à celle en paramètre
-        Color color = getColorAt(x, y);
+    private boolean isSameColor(int x, int y, TeamColor teamColor){ //compare la couleur de la case sur laquelle on se trouve à celle en paramètre
+        TeamColor color = getColorAt(x, y);
         return color !=null && color ==teamColor;
     }
     
-    private Color getColorAt(int x, int y){
+    private TeamColor getColorAt(int x, int y){
         Particle particle = board.getParticleAt(x, y);
         return particle!= null? particle.getColor() :null;
     }
@@ -81,8 +81,8 @@ public class ZoneCalculator {
     }
 
     public boolean areInSameZone(int x1, int y1, int x2, int y2){
-        Color c1 = getColorAt(x1, y1);
-        Color c2 = getColorAt(x2, y2);
+        TeamColor c1 = getColorAt(x1, y1);
+        TeamColor c2 = getColorAt(x2, y2);
 
         if(c1==null || c2 == null || c1 != c2){ //si pas de la meme couleur ou case vide
             return false;

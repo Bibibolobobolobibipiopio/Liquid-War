@@ -1,7 +1,7 @@
 package org.openjfx.util;
 
 import org.openjfx.model.Board;
-import org.openjfx.model.Color;
+import org.openjfx.model.TeamColor;
 import org.openjfx.model.Direction;
 import org.openjfx.model.InterestLevel;
 import org.openjfx.model.Particle;
@@ -30,7 +30,7 @@ public class Fighter{
             return;
         }
 
-        Color fighterTeam = fighter.getColor();
+        TeamColor fighterTeam = fighter.getColor();
         int[][] gradScore = grad.getScore();
         
         //on recup toutes les directions possibles
@@ -90,7 +90,7 @@ public class Fighter{
     }
     
     //attaque l'adversaire
-    private boolean canAttack(Particle attacker, int x, int y, Direction dir, Color attackerColor){
+    private boolean canAttack(Particle attacker, int x, int y, Direction dir, TeamColor attackerColor){
         int newX = x + dir.getX();
         int newY = y + dir.getY();
         
@@ -109,7 +109,7 @@ public class Fighter{
         return false;
     }
     
-    private boolean canHeal(Particle healer,int x,int y,Direction dir,Color healerColor){
+    private boolean canHeal(Particle healer,int x,int y,Direction dir, TeamColor healerColor){
         int newX = x+dir.getX();
         int newY = y+dir.getY();
         

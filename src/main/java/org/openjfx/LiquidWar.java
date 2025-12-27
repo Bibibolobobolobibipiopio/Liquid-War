@@ -3,7 +3,7 @@ package org.openjfx;
 import java.util.Random;
 
 import org.openjfx.model.Board;
-import org.openjfx.model.Color;
+import org.openjfx.model.TeamColor;
 import org.openjfx.model.Particle;
 import org.openjfx.util.Fighter;
 import org.openjfx.util.Gradient;
@@ -30,7 +30,7 @@ public class LiquidWar extends Application{
                     if(n == 3){
                         test.setParticleAt(x, y, null);
                     } else {
-                        test.setParticleAt(x,y,new Particle(Color.values()[n]));
+                        test.setParticleAt(x,y,new Particle(TeamColor.values()[n]));
                     }
                 }
             }
@@ -50,7 +50,7 @@ public class LiquidWar extends Application{
 
             //teste DFS
             ZoneCalculator zoneCalc = new ZoneCalculator(test);
-            Gradient gradRed = new Gradient(test, Color.RED);
+            Gradient gradRed = new Gradient(test, TeamColor.RED);
             Fighter thuanh = new Fighter(test);
 
             System.out.println("avant move:");
