@@ -24,4 +24,13 @@ public class ParticleView extends StackPane{
         }
     }
 
+    public void update(){
+        if(model == null){
+            setStyle("-fx-background-color: #ffffffff;");
+        } else {
+            setStyle(TeamColor.renderedColor(model.getColor().hex, model.getEnergy()));
+            // setStyle("-fx-background-color: " + model.getColor().hex + ";");
+        }
+    }
+
 }

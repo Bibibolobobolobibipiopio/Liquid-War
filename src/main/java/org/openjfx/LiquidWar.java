@@ -5,23 +5,27 @@ import java.util.Random;
 import org.openjfx.model.Board;
 import org.openjfx.model.TeamColor;
 import org.openjfx.model.Particle;
+import org.openjfx.model.TeamColor;
 import org.openjfx.util.Fighter;
 import org.openjfx.util.Gradient;
 import org.openjfx.util.ZoneCalculator;
 import org.openjfx.view.BoardView;
 
 import javafx.application.Application;
+import javafx.event.EventHandler;
 import javafx.scene.Scene;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 public class LiquidWar extends Application{
+
     @Override
     public void start(Stage primaryStage){
         // Label label = new Label("coucou Thu Anh");
         System.out.println("start");
         try{
-            Board test = new Board(10,10);
+            Board test = new Board(40,40);
             System.out.println("board");
             for(int x = 0; x < test.getGridWidth(); x++){
                 for(int y = 0; y < test.getGridHeight(); y++){
@@ -31,8 +35,9 @@ public class LiquidWar extends Application{
                         test.setParticleAt(x, y, null);
                     } else {
                         Random r2 = new Random();
-                        int n2 = r2.nextInt(15,101);
-                        test.setParticleAt(x,y,new Particle(TeamColor.values()[n], n2));
+                        int n2 = r2.nextInt(30,101);
+                        // test.setParticleAt(x,y,new Particle(TeamColor.values()[n], n2));
+                        test.setParticleAt(x,y,new Particle(TeamColor.RED, n2));
                         // test.setParticleAt(x,y,new Particle(TeamColor.values()[n]));
                     }
                 }
@@ -52,9 +57,9 @@ public class LiquidWar extends Application{
             primaryStage.show();
 
             //teste DFS
-            // ZoneCalculator zoneCalc = new ZoneCalculator(test);
-            // Gradient gradRed = new Gradient(test, TeamColor.RED);
-            // Fighter thuanh = new Fighter(test);
+            ZoneCalculator zoneCalc = new ZoneCalculator(test);
+            Gradient gradRed = new Gradient(test, TeamColor.RED);
+            Fighter thuanh = new Fighter(test);
 
             // System.out.println("avant move:");
             // printBoard(test);
@@ -64,7 +69,29 @@ public class LiquidWar extends Application{
             // Gradient gradGreen = new Gradient(test, Color.GREEN);
             // Gradient gradBlue = new Gradient(test, Color.BLUE);
         
-            // int taille = zoneCalc.zoneSize(0, 0);
+            int taille = zoneCalc.zoneSize(0, 0);
+
+            board.setOnMouseMoved(new EventHandler<MouseEvent>(){
+
+                @Override
+                public void handle(MouseEvent event){
+                    // System.out.println("cursorY = " + (int)event.getY()/10 + " && cursorX = " + (int)event.getX()/10);
+                    gradRed.update((int)event.getY()/10, (int)event.getX()/10);
+                    root.getChildren().clear();
+                    for(int i= 0; i<test.getGridHeight(); i++){
+                        for(int j = 0;j < test.getGridWidth(); j++){
+                            if(test.getParticleAt(i, j) != null){
+                                if(test.getColorAt(i, j) == TeamColor.RED){
+                                    thuanh.moveFighter(i, j, gradRed);
+                                }
+                            }
+                        }
+                    }
+                    board.getChildren().clear();
+                    board.update();
+                    root.getChildren().add(board);
+                }
+            });
 
             //System.out.println("---------------- RED TEAM GRADIENT ----------------");
             //gradRed.print_test();

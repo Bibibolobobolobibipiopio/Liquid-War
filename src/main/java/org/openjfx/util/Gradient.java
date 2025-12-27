@@ -58,6 +58,9 @@ public class Gradient{
 
     private void getGradient(){
         reset();
+        if(!board.isInBounds(cursorX, cursorY)){
+            return;
+        }
         score[cursorX][cursorY] = 0;
         visited[cursorX][cursorY] = true;
 
@@ -93,6 +96,12 @@ public class Gradient{
             }
         }
         
+    }
+
+    public void update(int x, int y){
+        this.cursorX = x;
+        this.cursorY = y;
+        getGradient();
     }
 
     //ça ira plus vite de faire les deux en même temps

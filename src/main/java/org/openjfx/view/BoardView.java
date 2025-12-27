@@ -18,13 +18,25 @@ public class BoardView extends GridPane{
         setMaxSize(board.getGridWidth() * 10, board.getGridHeight() * 10);
         // setAlignment(Pos.CENTER);
         setGridLinesVisible(true);
+        int particuleCount = 0;
+        int totalEnergy = 0;
         for(int x = 0; x < board.getGridWidth(); x++){
             for(int y = 0; y < board.getGridHeight(); y++){
                 Particle p = board.getParticleAt(x, y);
                 ParticleView v = new ParticleView(p);
+                if(p != null){
+                    particuleCount++;
+                    totalEnergy += board.getParticleAt(x, y).getEnergy();
+                }
                 this.add(v, y, x);
             }
         }
+        System.out.println("Nombre de particules: " + particuleCount);
+        System.out.println("Total énergie: " + totalEnergy);
+    }
+
+    public void update(){
+        initialiseBoard();
     }
 
     public Board getBoard(){

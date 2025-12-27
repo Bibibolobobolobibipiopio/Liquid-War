@@ -6,7 +6,7 @@ public class Particle{
     //un MAX_ENERGY à voir
     public final static int START_ENERGY = 100;
     public final static int TRANSFERABLE_ENERGY = 5;     //qté d'énergie transférable en une update de jeu?
-    public final static int MIN_ENERGY = 15;            //qté à atteindre pour se faire convertir
+    public final static int MIN_ENERGY = 30;            //qté à atteindre pour se faire convertir
 
     private TeamColor color;
     private int energy;
