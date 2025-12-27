@@ -25,7 +25,7 @@ public class LiquidWar extends Application{
         // Label label = new Label("coucou Thu Anh");
         System.out.println("start");
         try{
-            Board test = new Board(40,40);
+            Board test = new Board(60,60);
             System.out.println("board");
             for(int x = 0; x < test.getGridWidth(); x++){
                 for(int y = 0; y < test.getGridHeight(); y++){
@@ -40,18 +40,21 @@ public class LiquidWar extends Application{
                         test.setParticleAt(x,y,new Particle(TeamColor.RED, n2));
                         // test.setParticleAt(x,y,new Particle(TeamColor.values()[n]));
                     }
+                    if(x > 20 && x < 40 && y > 20 && y < 40){
+                        test.setParticleAt(x,y,new Particle(TeamColor.BLUE, 100));
+                    }
                 }
             }
             BoardView board = new BoardView(test);
 
             StackPane root = new StackPane();
             root.getChildren().add(board);
-            root.setMinSize(400, 400);
-            root.setMaxSize(400, 400);
+            root.setMinSize(600, 600);
+            root.setMaxSize(600, 600);
             board.setStyle("-fx-background-color: #ff007bff;");
             root.setStyle("-fx-background-color: #000000ff;");
 
-            Scene scene = new Scene(root, 400, 400);
+            Scene scene = new Scene(root, 600, 600);
             primaryStage.setTitle("Liquid War");
             primaryStage.setScene(scene);
             primaryStage.show();
