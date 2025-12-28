@@ -15,6 +15,7 @@ public enum TeamColor{
     }
 
     public static String renderedColor(String hex, int energy){
+        // if(energy == 100) return "-fx-background-color: " + hex + ";";
         Color c = Color.decode(hex);
         // System.out.println("red init = " + c.getRed());
         // System.out.println("green init= " + c.getGreen());
@@ -28,12 +29,13 @@ public enum TeamColor{
         // System.out.println("green = " + green);
         // System.out.println("blue = " + blue);
         // System.out.println("energy = " + energy);
-        // return "-fx-background-color: rgb(" + red + "," + green + "," + blue + ");";
+        return "-fx-background-color: rgb(" + red + "," + green + "," + blue + ");";
 
-        float[] hsbvalues = new float[3];
-        Color.RGBtoHSB(red, green, blue, hsbvalues);
-        Color res = Color.getHSBColor(hsbvalues[0], hsbvalues[1] * percentage, hsbvalues[2]);
-        return "-fx-background-color: rgb(" + res.getRed() + "," + res.getGreen() + "," + res.getBlue() + ");";
+        // float[] hsbvalues = new float[3];
+        // // Color.RGBtoHSB(red, green, blue, hsbvalues);
+        // Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(), hsbvalues);
+        // Color res = Color.getHSBColor(hsbvalues[0], hsbvalues[1] * percentage, hsbvalues[2]);
+        // return "-fx-background-color: rgb(" + res.getRed() + "," + res.getGreen() + "," + res.getBlue() + ");";
     }
 
 }
