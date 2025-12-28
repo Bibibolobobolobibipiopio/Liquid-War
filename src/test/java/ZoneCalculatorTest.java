@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openjfx.model.Board;
-import org.openjfx.model.Color;
+import org.openjfx.model.TeamColor;
 import org.openjfx.model.Particle;
 import org.openjfx.util.ZoneCalculator;
 
@@ -26,8 +26,8 @@ public class ZoneCalculatorTest {
 
     @Test
     public void testSizeTwo(){
-        board.setParticleAt(0,0,new Particle(Color.BLUE));
-        board.setParticleAt(0,1,new Particle(Color.BLUE));
+        board.setParticleAt(0,0,new Particle(TeamColor.BLUE));
+        board.setParticleAt(0,1,new Particle(TeamColor.BLUE));
 
         int size = calc.zoneSize(0,0);
         assertEquals(2, size);
@@ -35,10 +35,10 @@ public class ZoneCalculatorTest {
 
     @Test
     public void testTwoAdjacentTeams(){
-        board.setParticleAt(0,0,new Particle(Color.RED));
-        board.setParticleAt(0,1,new Particle(Color.RED));
-        board.setParticleAt(1,0,new Particle(Color.BLUE));
-        board.setParticleAt(1,1,new Particle(Color.BLUE));
+        board.setParticleAt(0,0,new Particle(TeamColor.RED));
+        board.setParticleAt(0,1,new Particle(TeamColor.RED));
+        board.setParticleAt(1,0,new Particle(TeamColor.BLUE));
+        board.setParticleAt(1,1,new Particle(TeamColor.BLUE));
         
         int redSize = calc.zoneSize(0, 0);
         int blueSize = calc.zoneSize(1, 0);
@@ -58,7 +58,7 @@ public class ZoneCalculatorTest {
 
     @Test
     public void testAreInSameZone(){
-        board.setParticleAt(5, 5, new Particle(Color.RED));
+        board.setParticleAt(5, 5, new Particle(TeamColor.RED));
         assertTrue(calc.areInSameZone(5, 5, 5,5));
     }
 }

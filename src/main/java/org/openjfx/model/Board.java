@@ -31,7 +31,7 @@ public class Board {
         return isInBounds(x, y)&& !isWall(x, y) && this.getParticleAt(x, y) == null;
     }
 
-    public Color getColorAt(int x, int y){
+    public TeamColor getColorAt(int x, int y){
         if(tab[x][y] == null) return null;
         return tab[x][y].getColor();
     }
