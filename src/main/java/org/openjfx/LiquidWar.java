@@ -3,7 +3,6 @@ package org.openjfx;
 import java.util.Random;
 
 import org.openjfx.model.Board;
-import org.openjfx.model.TeamColor;
 import org.openjfx.model.Particle;
 import org.openjfx.model.TeamColor;
 import org.openjfx.util.Fighter;
@@ -27,22 +26,27 @@ public class LiquidWar extends Application{
         try{
             Board test = new Board(60,60);
             System.out.println("board");
+            Random rand = new Random();
             for(int x = 0; x < test.getGridWidth(); x++){
                 for(int y = 0; y < test.getGridHeight(); y++){
-                    Random r = new Random();
-                    int n = r.nextInt(4);
-                    if(n == 3){
+                    //Random r = new Random();
+                    //int n = r.nextInt(4);
+                    //if(n == 3){
                         test.setParticleAt(x, y, null);
-                    } else {
-                        Random r2 = new Random();
-                        int n2 = r2.nextInt(30,101);
+                    //} else {
+                        //Random r2 = new Random();
+                        //int n2 = r2.nextInt(30,101);
                         // test.setParticleAt(x,y,new Particle(TeamColor.values()[n], n2));
-                        test.setParticleAt(x,y,new Particle(TeamColor.RED, n2));
+                        //test.setParticleAt(x,y,new Particle(TeamColor.RED, n2));
                         // test.setParticleAt(x,y,new Particle(TeamColor.values()[n]));
-                    }
-                    if(x > 20 && x < 40 && y > 20 && y < 40){
-                        test.setParticleAt(x,y,new Particle(TeamColor.BLUE, 100));
-                    }
+                    
+                        if(x < 10 && y < 10){
+                            test.setParticleAt(x, y, new Particle(TeamColor.RED, energy));
+                        }
+
+                        if(x > 20 && x < 40 && y > 20 && y < 40){
+                            test.setParticleAt(x,y,new Particle(TeamColor.BLUE, 100));
+                        }
                 }
             }
             BoardView board = new BoardView(test);
@@ -51,8 +55,8 @@ public class LiquidWar extends Application{
             root.getChildren().add(board);
             root.setMinSize(600, 600);
             root.setMaxSize(600, 600);
-            board.setStyle("-fx-background-color: #ff007bff;");
-            root.setStyle("-fx-background-color: #000000ff;");
+            //board.setStyle("-fx-background-color: #ff007bff;");
+            //root.setStyle("-fx-background-color: #000000ff;");
 
             Scene scene = new Scene(root, 600, 600);
             primaryStage.setTitle("Liquid War");
