@@ -41,7 +41,7 @@ public class LiquidWar extends Application{
                         // test.setParticleAt(x,y,new Particle(TeamColor.values()[n]));
                     
                         if(x < 10 && y < 10){
-                            test.setParticleAt(x, y, new Particle(TeamColor.RED, energy));
+                            test.setParticleAt(x, y, new Particle(TeamColor.RED, 100));
                         }
 
                         if(x > 20 && x < 40 && y > 20 && y < 40){
