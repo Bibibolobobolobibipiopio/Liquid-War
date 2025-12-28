@@ -30,9 +30,9 @@ public class LiquidWar extends Application{
             test.addWall(16, 5);
             test.addWall(16, 6);
 
-            test.addWall(8, 2);
-            test.addWall(8, 3);
-            test.addWall(8, 4);
+            //test.addWall(8, 2);
+            //test.addWall(8, 3);
+            //test.addWall(8, 4);
 
             test.addWall(11, 5);
             test.addWall(11, 6);

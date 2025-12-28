@@ -94,7 +94,7 @@ public class Fighter{
         int newX = x + dir.getX();
         int newY = y + dir.getY();
         
-        if(board.isInBounds(newX, newY)){
+        if(board.isInBounds(newX, newY) && !board.isWall(newX, newY)){
             Particle target = board.getParticleAt(newX, newY);
             if(target !=null && target.getColor() !=attackerColor){
                 attacker.attack(target);
@@ -113,7 +113,7 @@ public class Fighter{
         int newX = x+dir.getX();
         int newY = y+dir.getY();
         
-        if(board.isInBounds(newX,newY)){
+        if(board.isInBounds(newX,newY) && !board.isWall(newX, newY)){
             Particle mate = board.getParticleAt(newX, newY);
             if(mate != null && mate.getColor() ==healerColor){
                 healer.regen(mate);
