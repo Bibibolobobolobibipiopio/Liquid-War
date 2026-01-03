@@ -84,13 +84,11 @@ public class Gradient{
                 int newX = pos.i() + dX[i];
                 int newY = pos.j() + dY[i];
 
-                if(board.isInBounds(newX, newY)){
+                if(board.isInBounds(newX, newY) && !board.isWall(newX, newY)){
                     if(!visited[newX][newY]){
                         list.add(new Pair<Position,Integer>(new Position(newX, newY), currentScore + 1));
                         visited[newX][newY] = true;
-                        //if(board.getColorAt(newX, newY) != null && board.getColorAt(newX, newY) == this.color){
-                            score[newX][newY] = currentScore + 1;
-                        //}
+                        score[newX][newY] = currentScore + 1;
                     }
                 }
             }

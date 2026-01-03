@@ -1,8 +1,8 @@
 package org.openjfx.util;
 
 import org.openjfx.model.Board;
-import org.openjfx.model.TeamColor;
 import org.openjfx.model.Particle;
+import org.openjfx.model.TeamColor;
 
 public class ZoneCalculator {
     private Board board;
@@ -41,7 +41,7 @@ public class ZoneCalculator {
         System.out.println("explore");
         visited[x][y] = true; //case actuelle
         currentSize++;
-        System.out.println("taille actuelle : " + currentSize);
+        //System.out.println("taille actuelle : " + currentSize);
         //haut,bas,gauche,droite
         int[] dx = {-1,1,0,0};
         int[] dy = {0,0,-1,1};
