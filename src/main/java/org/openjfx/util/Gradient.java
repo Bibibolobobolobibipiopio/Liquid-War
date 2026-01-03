@@ -57,10 +57,10 @@ public class Gradient{
     }
 
     private void getGradient(){
-        reset();
-        if(!board.isInBounds(cursorX, cursorY)){
+        if(!board.isInBounds(cursorX, cursorY) || board.isWall(cursorX, cursorY)){
             return;
         }
+        reset();
         score[cursorX][cursorY] = 0;
         visited[cursorX][cursorY] = true;
 

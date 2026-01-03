@@ -40,8 +40,8 @@ public class BoardView extends GridPane{
                 this.add(v, y, x);
             }
         }
-        System.out.println("Nombre de particules: " + particuleCount);
-        System.out.println("Total énergie: " + totalEnergy);
+        // System.out.println("Nombre de particules: " + particuleCount);
+        // System.out.println("Total énergie: " + totalEnergy);
     }
 
     public void update(){

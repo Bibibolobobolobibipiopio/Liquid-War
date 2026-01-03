@@ -96,6 +96,8 @@ public class LiquidWar extends Application{
             board.setOnMouseMoved(new EventHandler<MouseEvent>(){
                 @Override
                 public void handle(MouseEvent event){
+                    // System.out.println("getY/10 = " + (int)event.getY()/10);
+                    // System.out.println("getX/10 = " + (int)event.getX()/10);
                     gradRed.update((int)event.getY()/10, (int)event.getX()/10);
                     for(int i= 0; i<test.getGridHeight(); i++){
                         for(int j = 0;j < test.getGridWidth(); j++){

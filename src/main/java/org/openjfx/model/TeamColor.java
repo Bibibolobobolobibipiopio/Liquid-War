@@ -20,6 +20,7 @@ public enum TeamColor{
         // System.out.println("green init= " + c.getGreen());
         // System.out.println("blue init= " + c.getBlue());
         float percentage = (float)energy / 100;
+        if(energy >= 100) percentage = 1;
         // System.out.println("percentage = " + percentage);
         int red = (int)(c.getRed() * percentage);
         int green = (int)(c.getGreen() * percentage);
@@ -28,12 +29,12 @@ public enum TeamColor{
         // System.out.println("green = " + green);
         // System.out.println("blue = " + blue);
         // System.out.println("energy = " + energy);
-        // return "-fx-background-color: rgb(" + red + "," + green + "," + blue + ");";
+        return "-fx-background-color: rgb(" + red + "," + green + "," + blue + ");";
 
-        float[] hsbvalues = new float[3];
-        Color.RGBtoHSB(red, green, blue, hsbvalues);
-        Color res = Color.getHSBColor(hsbvalues[0], hsbvalues[1] * percentage, hsbvalues[2]);
-        return "-fx-background-color: rgb(" + res.getRed() + "," + res.getGreen() + "," + res.getBlue() + ");";
+        // float[] hsbvalues = new float[3];
+        // Color.RGBtoHSB(red, green, blue, hsbvalues);
+        // Color res = Color.getHSBColor(hsbvalues[0], hsbvalues[1] * percentage, hsbvalues[2]);
+        // return "-fx-background-color: rgb(" + res.getRed() + "," + res.getGreen() + "," + res.getBlue() + ");";
     }
 
 }
