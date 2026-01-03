@@ -3,8 +3,8 @@ package org.openjfx.util;
 import java.util.ArrayList;
 
 import org.openjfx.model.Board;
-import org.openjfx.model.TeamColor;
 import org.openjfx.model.Position;
+import org.openjfx.model.TeamColor;
 
 public class Gradient{
     
@@ -58,6 +58,9 @@ public class Gradient{
 
     private void getGradient(){
         reset();
+        if(!board.isInBounds(cursorX, cursorY)){
+            return;
+        }
         score[cursorX][cursorY] = 0;
         visited[cursorX][cursorY] = true;
 
@@ -85,14 +88,20 @@ public class Gradient{
                     if(!visited[newX][newY]){
                         list.add(new Pair<Position,Integer>(new Position(newX, newY), currentScore + 1));
                         visited[newX][newY] = true;
-                        if(board.getColorAt(newX, newY) != null && board.getColorAt(newX, newY) == this.color){
+                        //if(board.getColorAt(newX, newY) != null && board.getColorAt(newX, newY) == this.color){
                             score[newX][newY] = currentScore + 1;
-                        }
+                        //}
                     }
                 }
             }
         }
         
+    }
+
+    public void update(int x, int y){
+        this.cursorX = x;
+        this.cursorY = y;
+        getGradient();
     }
 
     //ça ira plus vite de faire les deux en même temps
