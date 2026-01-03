@@ -7,13 +7,21 @@ import org.openjfx.util.Fighter;
 import org.openjfx.util.Gradient;
 import org.openjfx.view.BoardView;
 import org.openjfx.view.MenuView;
+import org.openjfx.view.ScorePanel;
 
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.StackPane;
+import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
+import javafx.geometry.Pos;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
+
+import java.util.Map;
+import java.util.HashMap;
 
 public class LiquidWar extends Application{
     private Stage primaryStage;
@@ -71,10 +79,18 @@ public class LiquidWar extends Application{
             }
 
             BoardView board = new BoardView(test);
-            StackPane root = new StackPane();
-            root.getChildren().add(board);
-            root.setMinSize(600, 600);
-            root.setMaxSize(600, 600);
+            // StackPane root = new StackPane();
+            // root.getChildren().add(board);
+            // root.setMinSize(600, 600);
+            // root.setMaxSize(600, 600);
+
+            BorderPane root = new BorderPane();
+
+            ScorePanel scorePanel = new ScorePanel();
+            scorePanel.update(test);
+
+            root.setCenter(board);
+            root.setRight(scorePanel);
 
             Scene gameScene = new Scene(root, 600, 600);
             primaryStage.setScene(gameScene);
@@ -85,7 +101,6 @@ public class LiquidWar extends Application{
                 @Override
                 public void handle(MouseEvent event){
                     gradRed.update((int)event.getY()/10, (int)event.getX()/10);
-                    root.getChildren().clear();
                     for(int i= 0; i<test.getGridHeight(); i++){
                         for(int j = 0;j < test.getGridWidth(); j++){
                             if(test.getParticleAt(i, j) != null){
@@ -97,7 +112,7 @@ public class LiquidWar extends Application{
                     }
                     board.getChildren().clear();
                     board.update();
-                    root.getChildren().add(board);
+                    scorePanel.update(test);
                 }
             });
         }catch(Exception e){
