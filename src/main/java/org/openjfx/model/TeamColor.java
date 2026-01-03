@@ -15,6 +15,7 @@ public enum TeamColor{
     }
 
     public static String renderedColor(String hex, int energy){
+        // if(energy == 100) return "-fx-background-color: " + hex + ";";
         Color c = Color.decode(hex);
         // System.out.println("red init = " + c.getRed());
         // System.out.println("green init= " + c.getGreen());
