@@ -13,15 +13,8 @@ import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.VBox;
-import javafx.geometry.Pos;
-import javafx.scene.text.Font;
 import javafx.stage.Stage;
-
-import java.util.Map;
-import java.util.HashMap;
 
 public class LiquidWar extends Application{
     private Stage primaryStage;
@@ -50,18 +43,21 @@ public class LiquidWar extends Application{
         try{
             Board test = new Board(60,60);
 
-            test.addWall(16, 2);
-            test.addWall(16, 3);
-            test.addWall(16, 4);
-            test.addWall(16, 5);
-            test.addWall(16, 6);
-            test.addWall(11, 5);
-            test.addWall(11, 6);
-            test.addWall(4, 15);
-            test.addWall(5, 15);
-            test.addWall(6, 15);
-            test.addWall(7, 15);
-            test.addWall(8, 15);
+            for(int y = 2; y <= 6; y++){
+                test.addWall(15, y);
+                test.addWall(16, y);
+                test.addWall(17, y);
+            }
+
+            for(int dx = -1; dx <= 1; dx++){
+                test.addWall(11 + dx, 5);
+                test.addWall(11 + dx, 6);
+            }
+
+            for(int x = 4; x <= 8; x++){
+                test.addWall(x, 15);
+                test.addWall(x, 16);
+            }
             for(int i = 0; i < test.getGridWidth(); i++){
                 test.addWall(i, 0);
                 test.addWall(i, test.getGridHeight() - 1);
@@ -100,6 +96,8 @@ public class LiquidWar extends Application{
             board.setOnMouseMoved(new EventHandler<MouseEvent>(){
                 @Override
                 public void handle(MouseEvent event){
+                    // System.out.println("getY/10 = " + (int)event.getY()/10);
+                    // System.out.println("getX/10 = " + (int)event.getX()/10);
                     gradRed.update((int)event.getY()/10, (int)event.getX()/10);
                     for(int i= 0; i<test.getGridHeight(); i++){
                         for(int j = 0;j < test.getGridWidth(); j++){
