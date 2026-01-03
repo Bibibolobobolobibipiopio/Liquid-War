@@ -3,7 +3,7 @@ package org.openjfx.util;
 import java.util.ArrayList;
 
 import org.openjfx.model.Board;
-import org.openjfx.model.Color;
+import org.openjfx.model.TeamColor;
 import org.openjfx.model.Position;
 
 public class Gradient{
@@ -11,11 +11,11 @@ public class Gradient{
     private Board board;
     private boolean[][] visited;
     private int[][] score;
-    private Color color;
+    private TeamColor color;
     private int cursorX;    //on admet pour l'instant que le curseur pointe sur un seul pixel
     private int cursorY;    //on verra si on fait des cibles plus grandes
 
-    public Gradient(Board board, Color color){
+    public Gradient(Board board, TeamColor color){
         this.board = board;
         this.visited= new boolean[board.getGridWidth()][board.getGridHeight()];
         this.score = new int[board.getGridWidth()][board.getGridHeight()];
@@ -25,7 +25,7 @@ public class Gradient{
         getGradient();
     }
 
-    public Gradient(Board board, Color color, int x, int y){
+    public Gradient(Board board, TeamColor color, int x, int y){
         this.board = board;
         this.visited= new boolean[board.getGridWidth()][board.getGridHeight()];
         this.score = new int[board.getGridWidth()][board.getGridHeight()];
@@ -35,11 +35,29 @@ public class Gradient{
         getGradient();
     }
 
-    record Pair<Position, Integer>(Position pos, Integer sco){}
+    /* jsp pourquoi le record marche plus donc: */
+    private class Pair<Position, Integer>{
+
+        private final Position position;
+        private final int value;
+
+        public Pair(Position pos, int i){
+            this.position = pos;
+            this.value = i;
+        }
+
+        public Position getPosition() {
+            return position;
+        }
+
+        public int getValue() {
+            return value;
+        }
+
+    }
 
     private void getGradient(){
         reset();
-        // updateNeighbors(0, cursorX, cursorY);
         score[cursorX][cursorY] = 0;
         visited[cursorX][cursorY] = true;
 
@@ -48,16 +66,16 @@ public class Gradient{
         int dY[] = {0, 1, 0, -1};
      
         ArrayList<Pair<Position, Integer>> list = new ArrayList<>();
-        //bfs
-        // list.add(new Position(cursorX, cursorY), 0);
+        
+        //BFS
         list.add(new Pair<Position,Integer>(new Position(cursorX, cursorY), 0));
 
         int currentScore = 0;
         while(!list.isEmpty()){
             
             Pair tmp = list.removeFirst();
-            Position pos = (Position)tmp.pos();
-            currentScore = (int)tmp.sco;
+            Position pos = (Position)tmp.getPosition();
+            currentScore = (int)tmp.getValue();
 
             for(int i = 0; i < 4; i++){
                 int newX = pos.i() + dX[i];
@@ -74,15 +92,6 @@ public class Gradient{
                 }
             }
         }
-        
-    }
-
-    //une version itérative serait probablement meilleure pour la perf
-    private void updateNeighbors(int value, int x, int y){
-        if(!visited[x][y] || (value < score[x][y] && score[x][y] != Integer.MAX_VALUE)){
-            score[x][y] = value;    
-            visited[x][y] = true;
-        } 
         
     }
 
@@ -129,7 +138,7 @@ public class Gradient{
         return this.board;
     }
 
-    public Color getColor(){
+    public TeamColor getColor(){
         return this.color;
     }
 

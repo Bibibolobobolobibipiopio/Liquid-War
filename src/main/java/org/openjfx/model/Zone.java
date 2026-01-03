@@ -1,6 +1,6 @@
 package org.openjfx.model;
 
-import org.openjfx.model.Color;
+import org.openjfx.model.TeamColor;
 import java.util.EnumMap;
 import java.util.Map;
 
@@ -8,7 +8,7 @@ public class Zone {
     private int x;
     private int y;
     private int size;
-    private Color color;
+    private TeamColor color;
     private boolean isWall;
     
     //les zones en contact
@@ -34,11 +34,11 @@ public class Zone {
         return this.size;
     }
 
-    public Color getColor(){
+    public TeamColor getColor(){
         return this.color;
     }
 
-    public void setColor(Color newColor){ 
+    public void setColor(TeamColor newColor){ 
         this.color = newColor;
     }
 

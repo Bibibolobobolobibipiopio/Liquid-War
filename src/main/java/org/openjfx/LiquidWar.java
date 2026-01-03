@@ -3,7 +3,7 @@ package org.openjfx;
 import java.util.Random;
 
 import org.openjfx.model.Board;
-import org.openjfx.model.Color;
+import org.openjfx.model.TeamColor;
 import org.openjfx.model.Particle;
 import org.openjfx.util.Fighter;
 import org.openjfx.util.Gradient;
@@ -30,7 +30,10 @@ public class LiquidWar extends Application{
                     if(n == 3){
                         test.setParticleAt(x, y, null);
                     } else {
-                        test.setParticleAt(x,y,new Particle(Color.values()[n]));
+                        Random r2 = new Random();
+                        int n2 = r2.nextInt(15,101);
+                        test.setParticleAt(x,y,new Particle(TeamColor.values()[n], n2));
+                        // test.setParticleAt(x,y,new Particle(TeamColor.values()[n]));
                     }
                 }
             }
@@ -49,19 +52,19 @@ public class LiquidWar extends Application{
             primaryStage.show();
 
             //teste DFS
-            ZoneCalculator zoneCalc = new ZoneCalculator(test);
-            Gradient gradRed = new Gradient(test, Color.RED);
-            Fighter thuanh = new Fighter(test);
+            // ZoneCalculator zoneCalc = new ZoneCalculator(test);
+            // Gradient gradRed = new Gradient(test, TeamColor.RED);
+            // Fighter thuanh = new Fighter(test);
 
-            System.out.println("avant move:");
-            printBoard(test);
-            thuanh.moveFighter(1, 1, gradRed);
-            System.out.println("après move:");
-            printBoard(test);
+            // System.out.println("avant move:");
+            // printBoard(test);
+            // thuanh.moveFighter(1, 1, gradRed);
+            // System.out.println("après move:");
+            // printBoard(test);
             // Gradient gradGreen = new Gradient(test, Color.GREEN);
             // Gradient gradBlue = new Gradient(test, Color.BLUE);
         
-            int taille = zoneCalc.zoneSize(0, 0);
+            // int taille = zoneCalc.zoneSize(0, 0);
 
             //System.out.println("---------------- RED TEAM GRADIENT ----------------");
             //gradRed.print_test();
