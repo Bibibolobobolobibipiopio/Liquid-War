@@ -1,6 +1,7 @@
 package org.openjfx.player;
 
 import org.openjfx.model.TeamColor;
+import org.openjfx.util.Fighter;
 import org.openjfx.util.Gradient;
 import org.openjfx.view.BoardView;
 

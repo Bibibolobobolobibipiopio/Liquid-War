@@ -32,6 +32,7 @@ public class LiquidWar extends Application{
     public final static double boardSize = 600;
     private ArrayList<GameController> controllers;
     private ArrayList<Player> players;
+    private ArrayList<Fighter> fighters;
 
     @Override
     public void start(Stage primaryStage){
@@ -55,21 +56,27 @@ public class LiquidWar extends Application{
     
     private void showConfig(){
         ConfigView config = new ConfigView();
-        playerInit();
-        config.getStartButton().setOnAction(e -> startGame(config.getBotTypes()));
+        config.getStartButton().setOnAction(e -> {
+            playerInit(config.getNbPlayers());
+            startGame(config.getBotTypes());
+        });
         config.getBackButton().setOnAction(e -> showMenu());
         
         Scene configScene = new Scene(config, 700, 650);
         primaryStage.setScene(configScene);
     }
 
-    private void playerInit(){
+    private void playerInit(int nb){
+        System.out.println("nbp: "+ nb);
         this.controllers = new ArrayList<>();
         this.players = new ArrayList<>();
-        Player p1 = PlayerSelection.getHumanPlayer();
+        this.fighters = new ArrayList<>();
+        Player p1 = PlayerSelection.makeHumanPlayer();
         this.players.add(p1);
-        Player p2 = PlayerSelection.getLocalPlayer();
-        this.players.add(p2);
+        if(nb == 2){
+            Player p2 = PlayerSelection.makeLocalPlayer();
+            this.players.add(p2);
+        }
     }
 
     private void startGame(List<String> botTypes){
@@ -104,8 +111,8 @@ public class LiquidWar extends Application{
                         test.setParticleAt(x, y, new Particle(TeamColor.RED, 100));
                     }
                     
-                    //premier bot : bleu
-                    if(botTypes.size() >= 1){
+                    //bot 1 : bleu ou 2e joueur
+                    if(botTypes.size() >= 1  || players.size() == 2){
                         if(x < 15 && y > 45){
                             test.setParticleAt(x,y,new Particle(TeamColor.BLUE, 100));
                         }
@@ -117,7 +124,7 @@ public class LiquidWar extends Application{
                              test.setParticleAt(x, y, new Particle(TeamColor.GREEN, 100));
                         }
                     }
-                    
+
                     //bot 3 : jaune
                     if(botTypes.size() >= 3){
                         if(x > 45 && y < 15){
@@ -148,23 +155,32 @@ public class LiquidWar extends Application{
             // Gradient gradBlue = new Gradient(test, TeamColor.BLUE);
             
             // Gradient gradBlue = (botTypes.size() >= 1 && botTypes.get(0).equals("Intelligent")) ? new Gradient(test, TeamColor.BLUE) : null;
-            Gradient gradGreen = (botTypes.size() >= 2 && botTypes.get(1).equals("Intelligent")) ? new Gradient(test, TeamColor.GREEN) : null;
-            Gradient gradYellow = (botTypes.size() >= 3 && botTypes.get(2).equals("Intelligent")) ? new Gradient(test, TeamColor.YELLOW) : null;
+            // Gradient gradGreen = (botTypes.size() >= 2 && botTypes.get(1).equals("Intelligent")) ? new Gradient(test, TeamColor.GREEN) : null;
+            // Gradient gradYellow = (botTypes.size() >= 3 && botTypes.get(2).equals("Intelligent")) ? new Gradient(test, TeamColor.YELLOW) : null;
             
             // Fighter thuanh = BotFactory.createPlayerBot(test);
             Fighter thuanh = new Fighter(test);
+            fighters.add(thuanh);
+            if(players.size() == 1){
+                Fighter victor = BotFactory.createFighter(botTypes.get(0), test);
+                players.add(PlayerSelection.makeWithBotType(botTypes.get(0)));
+                fighters.add(victor);
+            } else {
+                Fighter victor = new Fighter(test);
+                fighters.add(victor);
+            }
+            if(botTypes.size() >= 2){
+                Fighter youcef = BotFactory.createFighter(botTypes.get(1), test);
+                players.add(PlayerSelection.makeWithBotType(botTypes.get(1)));
+                fighters.add(youcef);
+            }
+            if(botTypes.size() >= 3){
+                Fighter luane = BotFactory.createFighter(botTypes.get(2), test);
+                players.add(PlayerSelection.makeWithBotType(botTypes.get(2)));
+                fighters.add(luane);
+            }
             
-            Fighter victor = new Fighter(test);
-            // Fighter victor = (botTypes.size() >= 1) ? BotFactory.createFighter(botTypes.get(0), test) : null;
-            Fighter youcef = (botTypes.size() >= 2) ? BotFactory.createFighter(botTypes.get(1), test) : null;
-            Fighter luane = (botTypes.size() >= 3) ? BotFactory.createFighter(botTypes.get(2), test) : null;
 
-            // board.setOnMouseMoved(new EventHandler<MouseEvent>(){
-            //     @Override
-            //     public void handle(MouseEvent event){ 
-            //         gradRed.update((int)event.getY()/10, (int)event.getX()/10);
-            //     }
-            // });
             for(int i = 0; i < players.size(); i++){
                 GameController g = new GameController(board, players.get(i), TeamColor.values()[i], new Gradient(test, TeamColor.values()[i]));
                 controllers.add(g);
@@ -184,29 +200,46 @@ public class LiquidWar extends Application{
                         for(Thread tmp : pseudoPool){
                             tmp.join();
                         }
-                    } catch (InterruptedException e) {
-                        // TODO Auto-generated catch block
+                    } catch (InterruptedException e){
                         e.printStackTrace();
                     }
                     // gradRed.update((int)(players.get(0).getY()/BoardView.pixelSize), (int)(players.get(0).getX()/BoardView.pixelSize));
                     // if(victor != null) victor.updateTarget(gradBlue, TeamColor.BLUE);
-                    if(luane != null) luane.updateTarget(gradYellow, TeamColor.YELLOW);
-                    if(youcef != null) youcef.updateTarget(gradGreen, TeamColor.GREEN);
+                    // if(luane != null) luane.updateTarget(gradYellow, TeamColor.YELLOW
+                    for(int i = 0; i < fighters.size(); i++){
+                        fighters.get(i).updateTarget(controllers.get(i).getGradient(), controllers.get(i).getColor());
+                    }
 
                     for(int i= 0; i<test.getGridHeight(); i++){
                         for(int j = 0;j < test.getGridWidth(); j++){
                             if(test.getParticleAt(i, j) != null){
                                 TeamColor color = test.getColorAt(i, j);
                                     
-                                if(color == TeamColor.RED){
-                                    thuanh.moveFighter(i, j, controllers.get(0).getGradient());
-                                }else if(color == TeamColor.BLUE){
-                                    victor.moveFighter(i, j, controllers.get(1).getGradient());
-                                    // if(victor != null) victor.moveFighter(i, j, gradBlue);
-                                }else if(color == TeamColor.GREEN){
-                                    if(youcef != null) youcef.moveFighter(i, j, gradGreen);
-                                }else if(color == TeamColor.YELLOW){
-                                    if(luane != null) luane.moveFighter(i, j, gradYellow);
+                                // if(color == TeamColor.RED){
+                                //     thuanh.moveFighter(i, j, controllers.get(0).getGradient());
+                                // }else if(color == TeamColor.BLUE){
+                                //     victor.moveFighter(i, j, controllers.get(1).getGradient());
+                                //     // if(victor != null) victor.moveFighter(i, j, gradBlue);
+                                // }else if(color == TeamColor.GREEN){
+                                //     if(youcef != null) youcef.moveFighter(i, j, gradGreen);
+                                // }else if(color == TeamColor.YELLOW){
+                                //     if(luane != null) luane.moveFighter(i, j, gradYellow);
+                                // }
+                                switch(color){
+                                    case RED:
+                                        fighters.get(0).moveFighter(i, j, controllers.get(0).getGradient());
+                                        break;
+                                    case BLUE:
+                                        fighters.get(1).moveFighter(i, j, controllers.get(1).getGradient());
+                                        break;
+                                    case GREEN:
+                                        fighters.get(2).moveFighter(i, j, controllers.get(2).getGradient());
+                                        break;
+                                    case YELLOW:
+                                        fighters.get(3).moveFighter(i, j, controllers.get(3).getGradient());
+                                        break;
+                                    default:
+                                        break;
                                 }
                             }
                         }

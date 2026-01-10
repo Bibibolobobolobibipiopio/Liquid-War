@@ -2,6 +2,7 @@ package org.openjfx.player;
 
 import org.openjfx.LiquidWar;
 import org.openjfx.model.TeamColor;
+import org.openjfx.util.SmartStrategy;
 import org.openjfx.view.BoardView;
 
 import javafx.event.EventHandler;
@@ -17,16 +18,7 @@ public class HumanPlayer extends Player{
         this.x = 50;
         this.y = 0;
         this.mainPlayer = b;
-    }
-
-    @Override
-    void moveCursor() {
-
-    }
-
-    @Override
-    TeamColor getTeamColor() {
-        return TeamColor.RED;
+        this.strategy = new SmartStrategy(true);
     }
 
     @Override

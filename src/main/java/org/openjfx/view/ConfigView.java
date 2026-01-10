@@ -16,6 +16,7 @@ public class ConfigView extends BorderPane{
     private Button startButton;
     private Button backButton;
     private ComboBox<Integer> nbBots;
+    private ComboBox<Integer> nbPlayers;
     private VBox botConfigContainer;
     private List<ComboBox<String>> botType;
 
@@ -25,6 +26,14 @@ public class ConfigView extends BorderPane{
 
         Label title = new Label("Configuration de la partie");
         title.setFont(new Font("Arial", 40));
+
+        HBox nbPlayerBox = new HBox(10);
+        nbPlayerBox.setAlignment(Pos.CENTER);
+        Label labelNbPlayer = new Label("Nombre de joueurs :");
+        nbPlayers = new ComboBox<>();
+        nbPlayers.getItems().addAll(1, 2);
+        nbPlayers.setValue(1);
+        nbPlayerBox.getChildren().addAll(labelNbPlayer, nbPlayers);
 
         HBox nbBotBox = new HBox(10);
         nbBotBox.setAlignment(Pos.CENTER);
@@ -41,25 +50,36 @@ public class ConfigView extends BorderPane{
         updateBotSelectors();
 
         nbBots.setOnAction(e -> updateBotSelectors());
+        nbPlayers.setOnAction(e -> updateBotSelectors());
 
         startButton = new Button("LANCER");
         startButton.setFont(new Font("Arial", 20));
         
         backButton = new Button("RETOUR");
 
-        mainContainer.getChildren().addAll(title, nbBotBox, botConfigContainer, startButton, backButton);
+        mainContainer.getChildren().addAll(title,nbPlayerBox, nbBotBox, botConfigContainer, startButton, backButton);
         setCenter(mainContainer);
     }
 
     private void updateBotSelectors(){
         botConfigContainer.getChildren().clear();
         botType.clear();
+        // if(nbBots.getItems().size() < 3 && nbPlayers.getValue() == 1){
+        //     nbBots.getItems().add(3);
+        //     nbBots.setValue(3);
+        // }
         int count = nbBots.getValue();
-
         //1er bot : bleu, 2eme : vert, 3eme : jaune
         String[] colors = {"Bleu", "Vert", "Jaune"};
         
         for(int i = 0; i<count; i++){
+            if(nbPlayers.getValue() == 2 && i == 0){
+                i++;
+            }
+            if(nbPlayers.getValue() == 2 && nbBots.getValue() == 3){
+                nbBots.setValue(2);
+                continue;
+            }
             HBox row = new HBox(10);
             row.setAlignment(Pos.CENTER);
             Label label = new Label("Bot " + colors[i] + " :");
@@ -82,5 +102,9 @@ public class ConfigView extends BorderPane{
             types.add(cb.getValue());
         }
         return types;
+    }
+
+    public int getNbPlayers(){
+        return nbPlayers.getValue();
     }
 }

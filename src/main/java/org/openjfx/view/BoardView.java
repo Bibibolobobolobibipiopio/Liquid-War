@@ -11,6 +11,7 @@ import javafx.scene.layout.StackPane;
 
 public class BoardView extends GridPane{
     private Board board;
+    public final static double pixelSize = 10;
 
     public BoardView(Board board){
         this.board = board;

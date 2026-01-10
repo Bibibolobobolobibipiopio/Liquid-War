@@ -19,6 +19,11 @@ public class RandomStrategy extends SmartStrategy{
         updateRandomTarget();
     }
 
+    public RandomStrategy(){
+        super();
+        updateRandomTarget();
+    }
+
     @Override
     public void move(Board board, int x, int y, Gradient mainGrad){
         //nouvelle cible toutes les 300ms
