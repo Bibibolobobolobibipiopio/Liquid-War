@@ -6,15 +6,30 @@ import org.openjfx.model.Board;
 import org.openjfx.model.Position;
 import org.openjfx.model.TeamColor;
 
+/**
+ * Calcule et stocke le gradient (distance minimale) depuis un point cible sur le plateau pour une équipe donnée.
+ * Sert à guider les déplacements des bots ou du joueur.
+ */
 public class Gradient{
     
+    /** Le plateau de jeu associé. */
     private Board board;
+    /** Matrice des cases déjà visitées lors du calcul du gradient. */
     private boolean[][] visited;
+    /** Matrice des scores (distance minimale depuis la cible). */
     private int[][] score;
+    /** Couleur concernée par ce gradient. */
     private TeamColor color;
-    private int cursorX;    //on admet pour l'instant que le curseur pointe sur un seul pixel
-    private int cursorY;    //on verra si on fait des cibles plus grandes
+    /** Coordonnée x du curseur cible. */
+    private int cursorX;    // on admet pour l'instant que le curseur pointe sur un seul pixel
+    /** Coordonnée y du curseur cible. */
+    private int cursorY;    // on verra si on fait des cibles plus grandes
 
+    /**
+     * Construit un gradient pour une équipe, centré au milieu du plateau.
+     * @param board le plateau de jeu
+     * @param color la couleur
+     */
     public Gradient(Board board, TeamColor color){
         this.board = board;
         this.visited= new boolean[board.getGridWidth()][board.getGridHeight()];
@@ -25,6 +40,13 @@ public class Gradient{
         getGradient();
     }
 
+    /**
+     * Construit un gradient pour une équipe, centré sur (x, y).
+     * @param board le plateau de jeu
+     * @param color la couleur
+     * @param x coordonnée x de la cible
+     * @param y coordonnée y de la cible
+     */
     public Gradient(Board board, TeamColor color, int x, int y){
         this.board = board;
         this.visited= new boolean[board.getGridWidth()][board.getGridHeight()];
@@ -96,6 +118,11 @@ public class Gradient{
         
     }
 
+    /**
+     * Met à jour la position de la cible et recalcule le gradient.
+     * @param x nouvelle coordonnée x de la cible
+     * @param y nouvelle coordonnée y de la cible
+     */
     public void update(int x, int y){
         this.cursorX = x;
         this.cursorY = y;
@@ -128,27 +155,28 @@ public class Gradient{
         }
     }
 
-    public void print_test(){
-        for(int i = 0; i < board.getGridWidth(); i++){
-            for(int j = 0; j < board.getGridHeight(); j++){
-                if(score[i][j] != Integer.MAX_VALUE){
-                    System.out.print(score[i][j] + " ");
-                } else {
-                    System.out.print("M ");
-                }
-            }
-            System.out.println("");
-        }
-    }
 
+
+    /**
+     * Retourne le plateau associé à ce gradient.
+     * @return le plateau de jeu
+     */
     public Board getBoard(){
         return this.board;
     }
 
+    /**
+     * Retourne la couleur concernée par ce gradient.
+     * @return la couleur
+     */
     public TeamColor getColor(){
         return this.color;
     }
 
+    /**
+     * Retourne la matrice des scores (distance minimale depuis la cible).
+     * @return la matrice des scores
+     */
     public int[][] getScore(){
         return this.score;
     }

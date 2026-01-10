@@ -10,19 +10,40 @@ import org.openjfx.model.InterestLevel;
 import org.openjfx.model.Particle;
 import org.openjfx.model.TeamColor;
 
-public class SmartStrategy implements MovementStrategy{
-    private DirectionCalculator dirCalc;
-    private boolean isPlayer; //dissocier si c'est un joueur ou smart bot car ils utilisent le même algo
 
+/**
+ * Stratégie de déplacement intelligente : le bot (ou joueur) choisit la meilleure direction selon le gradient et l'état du plateau.
+ * Peut attaquer, se régénérer ou avancer selon la situation.
+ */
+public class SmartStrategy implements MovementStrategy{
+    /** Permet d'évaluer les directions et leur intérêt. */
+    private DirectionCalculator dirCalc;
+    /** Vrai si cette stratégie est utilisée par un joueur humain. */
+    private boolean isPlayer; // dissocier si c'est un joueur ou smart bot car ils utilisent le même algo
+
+    /**
+     * Construit une stratégie intelligente.
+     * @param isPlayer vrai si c'est pour un joueur humain, faux pour un bot
+     */
     public SmartStrategy(boolean isPlayer){
         this.dirCalc = new DirectionCalculator();
         this.isPlayer = isPlayer;
     }
-    
+
+    /**
+     * Construit une stratégie intelligente pour un bot (isPlayer = false).
+     */
     public SmartStrategy(){
         this(false);
     }
 
+    /**
+     * Met à jour la cible du bot intelligent : il vise le centre de gravité de l'équipe adverse la plus proche.
+     * (Ne fait rien si c'est un joueur humain.)
+     * @param board le plateau de jeu
+     * @param gradient le gradient à mettre à jour
+     * @param myColor la couleur du bot
+     */
     @Override
     public void updateTarget(Board board, Gradient gradient, TeamColor myColor){
         if(isPlayer) return;
@@ -76,6 +97,13 @@ public class SmartStrategy implements MovementStrategy{
         }
     }
 
+    /**
+     * Déplace le combattant selon la meilleure stratégie : avance, attaque ou régénère selon la situation.
+     * @param board le plateau de jeu
+     * @param x position x du combattant
+     * @param y position y du combattant
+     * @param grad le gradient à suivre
+     */
     @Override
     public void move(Board board, int x, int y, Gradient grad){
         if(!board.isInBounds(x, y)){
