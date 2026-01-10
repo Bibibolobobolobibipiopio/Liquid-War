@@ -3,12 +3,14 @@ package org.openjfx;
 import org.openjfx.model.Board;
 import org.openjfx.model.Particle;
 import org.openjfx.model.TeamColor;
+import org.openjfx.util.BotFactory;
 import org.openjfx.util.Fighter;
 import org.openjfx.util.Gradient;
 import org.openjfx.view.BoardView;
 import org.openjfx.view.MenuView;
 import org.openjfx.view.ScorePanel;
 
+import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
@@ -90,20 +92,33 @@ public class LiquidWar extends Application{
 
             Scene gameScene = new Scene(root, 600, 600);
             primaryStage.setScene(gameScene);
-
+            
             Gradient gradRed = new Gradient(test, TeamColor.RED);
-            Fighter thuanh = new Fighter(test);
+            
+            Fighter thuanh = BotFactory.createSmartBot(test);
+            Fighter victor = BotFactory.createRandomBot(test);
+
             board.setOnMouseMoved(new EventHandler<MouseEvent>(){
                 @Override
                 public void handle(MouseEvent event){
-                    // System.out.println("getY/10 = " + (int)event.getY()/10);
-                    // System.out.println("getX/10 = " + (int)event.getX()/10);
                     gradRed.update((int)event.getY()/10, (int)event.getX()/10);
+                }
+            });
+
+            AnimationTimer gameLoop = new AnimationTimer(){
+                private long lastUpdate = 0;
+
+                @Override
+                public void handle(long now){
                     for(int i= 0; i<test.getGridHeight(); i++){
                         for(int j = 0;j < test.getGridWidth(); j++){
                             if(test.getParticleAt(i, j) != null){
-                                if(test.getColorAt(i, j) == TeamColor.RED){
+                                TeamColor color = test.getColorAt(i, j);
+                                    
+                                if(color == TeamColor.RED){
                                     thuanh.moveFighter(i, j, gradRed);
+                                }else if(color == TeamColor.BLUE){
+                                    victor.moveFighter(i, j, null);
                                 }
                             }
                         }
@@ -111,8 +126,12 @@ public class LiquidWar extends Application{
                     board.getChildren().clear();
                     board.update();
                     scorePanel.update(test);
+                        
+                    lastUpdate = now;
                 }
-            });
+            };
+            gameLoop.start();
+
         }catch(Exception e){
             e.printStackTrace();
         }
