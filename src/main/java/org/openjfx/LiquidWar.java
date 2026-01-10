@@ -21,9 +21,19 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
+
+/**
+ * Classe principale de l'application Liquid War.
+ * Gère le cycle de vie de l'application, l'affichage des vues (menu, configuration, jeu) et la boucle de jeu.
+ */
 public class LiquidWar extends Application{
+    /** Fenêtre principale de l'application. */
     private Stage primaryStage;
 
+    /**
+     * Point d'entrée JavaFX. Initialise la fenêtre et affiche le menu principal.
+     * @param primaryStage la fenêtre principale fournie par JavaFX
+     */
     @Override
     public void start(Stage primaryStage){
         this.primaryStage = primaryStage;
@@ -35,6 +45,9 @@ public class LiquidWar extends Application{
         primaryStage.show();
     }
 
+    /**
+     * Affiche le menu principal avec les boutons "JOUER" et "QUITTER".
+     */
     private void showMenu(){
         MenuView menu = new MenuView();
         menu.getPlayButton().setOnAction(e -> showConfig());
@@ -44,6 +57,9 @@ public class LiquidWar extends Application{
         primaryStage.setScene(menuScene);
     }
     
+    /**
+     * Affiche la vue de configuration pour choisir le nombre et le type de bots.
+     */
     private void showConfig(){
         ConfigView config = new ConfigView();
         config.getStartButton().setOnAction(e -> startGame(config.getBotTypes()));
@@ -53,10 +69,16 @@ public class LiquidWar extends Application{
         primaryStage.setScene(configScene);
     }
 
+    /**
+     * Démarre une partie avec la configuration choisie (types de bots).
+     * Initialise le plateau, les bots, la vue et la boucle de jeu.
+     * @param botTypes liste des types de bots sélectionnés
+     */
     private void startGame(List<String> botTypes){
         try{
             Board test = new Board(60,60);
 
+            //placement de murs et initialisation du plateau
             for(int y = 2; y <= 6; y++){
                 test.addWall(15, y);
                 test.addWall(16, y);
@@ -80,7 +102,7 @@ public class LiquidWar extends Application{
                 for(int y = 0; y < test.getGridHeight(); y++){
                     test.setParticleAt(x, y, null);
                     
-                    //placement joueru (rouge) toujours là
+                    //placement joueur (rouge) toujours en haut à gauche
                     if(x < 10 && y < 10){
                         test.setParticleAt(x, y, new Particle(TeamColor.RED, 100));
                     }
@@ -109,10 +131,6 @@ public class LiquidWar extends Application{
             }
 
             BoardView board = new BoardView(test);
-            // StackPane root = new StackPane();
-            // root.getChildren().add(board);
-            // root.setMinSize(600, 600);
-            // root.setMaxSize(600, 600);
 
             BorderPane root = new BorderPane();
 
@@ -125,18 +143,19 @@ public class LiquidWar extends Application{
             Scene gameScene = new Scene(root, 600, 600);
             primaryStage.setScene(gameScene);
             
+            //création de gradients pour chaque équipe
             Gradient gradRed = new Gradient(test, TeamColor.RED);
-            
             Gradient gradBlue = (botTypes.size() >= 1 && botTypes.get(0).equals("Intelligent")) ? new Gradient(test, TeamColor.BLUE) : null;
             Gradient gradGreen = (botTypes.size() >= 2 && botTypes.get(1).equals("Intelligent")) ? new Gradient(test, TeamColor.GREEN) : null;
             Gradient gradYellow = (botTypes.size() >= 3 && botTypes.get(2).equals("Intelligent")) ? new Gradient(test, TeamColor.YELLOW) : null;
             
+            //céation des bots/joueurs
             Fighter thuanh = BotFactory.createPlayerBot(test);
-            
             Fighter victor = (botTypes.size() >= 1) ? BotFactory.createFighter(botTypes.get(0), test) : null;
             Fighter youcef = (botTypes.size() >= 2) ? BotFactory.createFighter(botTypes.get(1), test) : null;
             Fighter luane = (botTypes.size() >= 3) ? BotFactory.createFighter(botTypes.get(2), test) : null;
 
+            //gestion déplacement de la souris pour le joueur
             board.setOnMouseMoved(new EventHandler<MouseEvent>(){
                 @Override
                 public void handle(MouseEvent event){ 
@@ -144,16 +163,17 @@ public class LiquidWar extends Application{
                 }
             });
 
+            //boucle principale du jeu
             AnimationTimer gameLoop = new AnimationTimer(){
                 private long lastUpdate = 0;
 
                 @Override
                 public void handle(long now){
-                    
                     if(victor != null) victor.updateTarget(gradBlue, TeamColor.BLUE);
                     if(luane != null) luane.updateTarget(gradYellow, TeamColor.YELLOW);
                     if(youcef != null) youcef.updateTarget(gradGreen, TeamColor.GREEN);
 
+                    //déplacement particules
                     for(int i= 0; i<test.getGridHeight(); i++){
                         for(int j = 0;j < test.getGridWidth(); j++){
                             if(test.getParticleAt(i, j) != null){
@@ -185,6 +205,10 @@ public class LiquidWar extends Application{
         }
     }
 
+    /**
+     * Point d'entrée principal de l'application.
+     * @param args arguments de la ligne de commande
+     */
     public static void main(String[] args){
         try {
             launch(args);

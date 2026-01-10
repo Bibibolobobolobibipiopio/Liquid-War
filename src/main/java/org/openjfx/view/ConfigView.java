@@ -12,13 +12,25 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 
+
+/**
+ * Vue JavaFX pour la configuration de la partie : choix du nombre de bots et de leur type.
+ */
 public class ConfigView extends BorderPane{
+    /** Bouton pour lancer la partie. */
     private Button startButton;
+    /** Bouton pour revenir au menu précédent. */
     private Button backButton;
+    /** Sélecteur du nombre de bots. */
     private ComboBox<Integer> nbBots;
+    /** Conteneur des sélecteurs de type de bot. */
     private VBox botConfigContainer;
+    /** Liste des ComboBox pour choisir le type de chaque bot. */
     private List<ComboBox<String>> botType;
 
+    /**
+     * Construit la vue de configuration de partie (nombre et type de bots).
+     */
     public ConfigView(){
         VBox mainContainer = new VBox(20);
         mainContainer.setAlignment(Pos.CENTER);
@@ -73,9 +85,22 @@ public class ConfigView extends BorderPane{
         }
     }
 
+    /**
+     * Retourne le bouton pour lancer la partie.
+     * @return le bouton "LANCER"
+     */
     public Button getStartButton() { return startButton; }
+
+    /**
+     * Retourne le bouton pour revenir au menu précédent.
+     * @return le bouton "RETOUR"
+     */
     public Button getBackButton() { return backButton; }
     
+    /**
+     * Retourne la liste des types de bots sélectionnés ("Intelligent", "Aléatoire", "Fixe").
+     * @return liste des types de bots
+     */
     public List<String> getBotTypes() {
         List<String> types = new ArrayList<>();
         for(ComboBox<String> cb : botType){
