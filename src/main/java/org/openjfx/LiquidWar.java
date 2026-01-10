@@ -1,10 +1,14 @@
 package org.openjfx;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.openjfx.model.Board;
 import org.openjfx.model.Particle;
 import org.openjfx.model.TeamColor;
+import org.openjfx.player.GameController;
+import org.openjfx.player.Player;
+import org.openjfx.player.PlayerSelection;
 import org.openjfx.util.BotFactory;
 import org.openjfx.util.Fighter;
 import org.openjfx.util.Gradient;
@@ -23,6 +27,9 @@ import javafx.stage.Stage;
 
 public class LiquidWar extends Application{
     private Stage primaryStage;
+    public final static double boardSize = 600;
+    private ArrayList<GameController> controllers;
+    private ArrayList<Player> players;
 
     @Override
     public void start(Stage primaryStage){
@@ -46,11 +53,19 @@ public class LiquidWar extends Application{
     
     private void showConfig(){
         ConfigView config = new ConfigView();
+        playerInit();
         config.getStartButton().setOnAction(e -> startGame(config.getBotTypes()));
         config.getBackButton().setOnAction(e -> showMenu());
         
         Scene configScene = new Scene(config, 700, 650);
         primaryStage.setScene(configScene);
+    }
+
+    private void playerInit(){
+        this.controllers = new ArrayList<>();
+        this.players = new ArrayList<>();
+        Player p1 = PlayerSelection.getHumanPlayer();
+        this.players.add(p1);
     }
 
     private void startGame(List<String> botTypes){
@@ -131,25 +146,27 @@ public class LiquidWar extends Application{
             Gradient gradGreen = (botTypes.size() >= 2 && botTypes.get(1).equals("Intelligent")) ? new Gradient(test, TeamColor.GREEN) : null;
             Gradient gradYellow = (botTypes.size() >= 3 && botTypes.get(2).equals("Intelligent")) ? new Gradient(test, TeamColor.YELLOW) : null;
             
-            Fighter thuanh = BotFactory.createPlayerBot(test);
+            // Fighter thuanh = BotFactory.createPlayerBot(test);
+            Fighter thuanh = new Fighter(test);
             
             Fighter victor = (botTypes.size() >= 1) ? BotFactory.createFighter(botTypes.get(0), test) : null;
             Fighter youcef = (botTypes.size() >= 2) ? BotFactory.createFighter(botTypes.get(1), test) : null;
             Fighter luane = (botTypes.size() >= 3) ? BotFactory.createFighter(botTypes.get(2), test) : null;
 
-            board.setOnMouseMoved(new EventHandler<MouseEvent>(){
-                @Override
-                public void handle(MouseEvent event){ 
-                    gradRed.update((int)event.getY()/10, (int)event.getX()/10);
-                }
-            });
+            // board.setOnMouseMoved(new EventHandler<MouseEvent>(){
+            //     @Override
+            //     public void handle(MouseEvent event){ 
+            //         gradRed.update((int)event.getY()/10, (int)event.getX()/10);
+            //     }
+            // });
+            GameController g = new GameController(board, players.get(0), TeamColor.RED, gradRed);
 
             AnimationTimer gameLoop = new AnimationTimer(){
                 private long lastUpdate = 0;
 
                 @Override
                 public void handle(long now){
-                    
+                    gradRed.update((int)(players.get(0).getY()/BoardView.pixelSize), (int)(players.get(0).getX()/BoardView.pixelSize));
                     if(victor != null) victor.updateTarget(gradBlue, TeamColor.BLUE);
                     if(luane != null) luane.updateTarget(gradYellow, TeamColor.YELLOW);
                     if(youcef != null) youcef.updateTarget(gradGreen, TeamColor.GREEN);
