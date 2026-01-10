@@ -29,6 +29,11 @@ public class RandomStrategy extends SmartStrategy{
         //même algo que smart mais en changeant de cible
         super.move(board, x, y, grad);
     }
+
+    @Override
+    public void updateTarget(Board board, Gradient gradient, TeamColor myColor){
+        //ne rien faire car le bot aleatoire gere sa propre cible
+    }
     
     private void updateRandomTarget(){
         if(board == null)return;

@@ -12,9 +12,68 @@ import org.openjfx.model.TeamColor;
 
 public class SmartStrategy implements MovementStrategy{
     private DirectionCalculator dirCalc;
+    private boolean isPlayer; //dissocier si c'est un joueur ou smart bot car ils utilisent le même algo
+
+    public SmartStrategy(boolean isPlayer){
+        this.dirCalc = new DirectionCalculator();
+        this.isPlayer = isPlayer;
+    }
     
     public SmartStrategy(){
-        this.dirCalc = new DirectionCalculator();
+        this(false);
+    }
+
+    @Override
+    public void updateTarget(Board board, Gradient gradient, TeamColor myColor){
+        if(isPlayer) return;
+        //somme des coord x, y et nb toatal particule
+        long[][] teamStats = new long[TeamColor.values().length][3];
+        //parcours plateau pour trouver les partucules
+        for(int x=0; x<board.getGridWidth(); x++){
+            for(int y=0; y<board.getGridHeight(); y++){
+                if(board.getParticleAt(x, y) != null){
+                    TeamColor c = board.getColorAt(x, y);
+                    int idx = c.ordinal();
+                    teamStats[idx][0] += x;//somme x
+                    teamStats[idx][1] += y;//somme y
+                    teamStats[idx][2]++;//compteur
+                }
+            }
+        }
+        //CALCUL POUR TROUVER LA TEAM LA PLUS PROCHE
+        int myIdx = myColor.ordinal();
+        //calcul si on est toujours en vie
+        if(teamStats[myIdx][2] > 0){
+            //calcul centre gravité
+            double myX = (double)teamStats[myIdx][0] / teamStats[myIdx][2];
+            double myY = (double)teamStats[myIdx][1] / teamStats[myIdx][2];
+            
+            double minDist = Double.MAX_VALUE;
+            int targetIdx = -1;
+            
+            //on compare avec toutes les autres equipes
+            for(int i=0; i<teamStats.length; i++){
+                if(i != myIdx && teamStats[i][2] > 0){
+                    //centre de gravité de l'équipe cible
+                    double eX = (double)teamStats[i][0] / teamStats[i][2];
+                    double eY = (double)teamStats[i][1] / teamStats[i][2];
+                    
+                    //presque pythagore
+                    double dist = Math.pow(myX - eX, 2) + Math.pow(myY - eY, 2);
+                    
+                    //l'équipe la plus prohce
+                    if(dist < minDist){
+                        minDist = dist;
+                        targetIdx = i;
+                    }
+                }
+            }
+            
+            //maj gradient
+            if(targetIdx != -1){
+                gradient.update((int)(teamStats[targetIdx][0] / teamStats[targetIdx][2]), (int)(teamStats[targetIdx][1] / teamStats[targetIdx][2]));
+            }
+        }
     }
 
     @Override

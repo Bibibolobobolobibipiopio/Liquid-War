@@ -1,5 +1,7 @@
 package org.openjfx;
 
+import java.util.List;
+
 import org.openjfx.model.Board;
 import org.openjfx.model.Particle;
 import org.openjfx.model.TeamColor;
@@ -7,6 +9,7 @@ import org.openjfx.util.BotFactory;
 import org.openjfx.util.Fighter;
 import org.openjfx.util.Gradient;
 import org.openjfx.view.BoardView;
+import org.openjfx.view.ConfigView;
 import org.openjfx.view.MenuView;
 import org.openjfx.view.ScorePanel;
 
@@ -34,14 +37,23 @@ public class LiquidWar extends Application{
 
     private void showMenu(){
         MenuView menu = new MenuView();
-        menu.getPlayButton().setOnAction(e ->startGame());
+        menu.getPlayButton().setOnAction(e -> showConfig());
         menu.getQuitButton().setOnAction(e ->primaryStage.close());
 
         Scene menuScene = new Scene(menu, 700, 650);
         primaryStage.setScene(menuScene);
     }
+    
+    private void showConfig(){
+        ConfigView config = new ConfigView();
+        config.getStartButton().setOnAction(e -> startGame(config.getBotTypes()));
+        config.getBackButton().setOnAction(e -> showMenu());
+        
+        Scene configScene = new Scene(config, 700, 650);
+        primaryStage.setScene(configScene);
+    }
 
-    private void startGame(){
+    private void startGame(List<String> botTypes){
         try{
             Board test = new Board(60,60);
 
@@ -67,17 +79,31 @@ public class LiquidWar extends Application{
             for(int x = 0; x < test.getGridWidth(); x++){
                 for(int y = 0; y < test.getGridHeight(); y++){
                     test.setParticleAt(x, y, null);
+                    
+                    //placement joueru (rouge) toujours là
                     if(x < 10 && y < 10){
                         test.setParticleAt(x, y, new Particle(TeamColor.RED, 100));
                     }
-                    if(x < 15 && y > 45){
-                        test.setParticleAt(x,y,new Particle(TeamColor.BLUE, 100));
+                    
+                    //premier bot : bleu
+                    if(botTypes.size() >= 1){
+                        if(x < 15 && y > 45){
+                            test.setParticleAt(x,y,new Particle(TeamColor.BLUE, 100));
+                        }
                     }
-                    if(x > 45 && y < 15){
-                         test.setParticleAt(x, y, new Particle(TeamColor.YELLOW, 100));
+                    
+                    //bot 2 : vert
+                    if(botTypes.size() >= 2){
+                        if(x > 45 && y > 45){
+                             test.setParticleAt(x, y, new Particle(TeamColor.GREEN, 100));
+                        }
                     }
-                    if(x > 45 && y > 45){
-                         test.setParticleAt(x, y, new Particle(TeamColor.GREEN, 100));
+                    
+                    //bot 3 : jaune
+                    if(botTypes.size() >= 3){
+                        if(x > 45 && y < 15){
+                             test.setParticleAt(x, y, new Particle(TeamColor.YELLOW, 100));
+                        }
                     }
                 }
             }
@@ -100,12 +126,16 @@ public class LiquidWar extends Application{
             primaryStage.setScene(gameScene);
             
             Gradient gradRed = new Gradient(test, TeamColor.RED);
-            Gradient gradYellow = new Gradient(test, TeamColor.YELLOW);
             
-            Fighter thuanh = BotFactory.createSmartBot(test);
-            Fighter victor = BotFactory.createRandomBot(test);
-            Fighter youcef = BotFactory.createFixedBot(test);
-            Fighter luane = BotFactory.createSmartBot(test);
+            Gradient gradBlue = (botTypes.size() >= 1 && botTypes.get(0).equals("Intelligent")) ? new Gradient(test, TeamColor.BLUE) : null;
+            Gradient gradGreen = (botTypes.size() >= 2 && botTypes.get(1).equals("Intelligent")) ? new Gradient(test, TeamColor.GREEN) : null;
+            Gradient gradYellow = (botTypes.size() >= 3 && botTypes.get(2).equals("Intelligent")) ? new Gradient(test, TeamColor.YELLOW) : null;
+            
+            Fighter thuanh = BotFactory.createPlayerBot(test);
+            
+            Fighter victor = (botTypes.size() >= 1) ? BotFactory.createFighter(botTypes.get(0), test) : null;
+            Fighter youcef = (botTypes.size() >= 2) ? BotFactory.createFighter(botTypes.get(1), test) : null;
+            Fighter luane = (botTypes.size() >= 3) ? BotFactory.createFighter(botTypes.get(2), test) : null;
 
             board.setOnMouseMoved(new EventHandler<MouseEvent>(){
                 @Override
@@ -119,52 +149,10 @@ public class LiquidWar extends Application{
 
                 @Override
                 public void handle(long now){
-        
-                    //tab pour les stats des teams: somme coord x, somme coord y, nb total des particules de la team
-                    long[][] teamStats = new long[TeamColor.values().length][3];
-
-                    //parcours la grille pour trouver les particules
-                    for(int x=0; x<test.getGridWidth(); x++){
-                        for(int y=0; y<test.getGridHeight(); y++){
-                            if(test.getParticleAt(x, y) != null){
-                                TeamColor c = test.getColorAt(x, y);
-                                int idx = c.ordinal(); //on recupere l'indice de la couluer
-                                teamStats[idx][0] += x;
-                                teamStats[idx][1] += y;
-                                teamStats[idx][2]++;
-                            }
-                        }
-                    }
-                    int yellowIdx = TeamColor.YELLOW.ordinal();
                     
-                    if(teamStats[yellowIdx][2] > 0){
-                        double yX = (double)teamStats[yellowIdx][0] / teamStats[yellowIdx][2];
-                        double yY = (double)teamStats[yellowIdx][1] / teamStats[yellowIdx][2];
-                        
-                        double minDist = Double.MAX_VALUE;
-                        int targetIdx = -1; //indice de l'equipe cible
-                        
-                        //on compare avec toutes les autres equipes pour trouver la plus proche
-                        for(int i=0; i<teamStats.length; i++){
-                            if(i != yellowIdx && teamStats[i][2] > 0){
-                                double eX = (double)teamStats[i][0] / teamStats[i][2];
-                                double eY = (double)teamStats[i][1] / teamStats[i][2];
-                                
-                                double dist = Math.pow(yX - eX, 2) + Math.pow(yY - eY, 2);
-                                
-                                if(dist < minDist){
-                                    minDist = dist;
-                                    targetIdx = i;
-                                }
-                            }
-                        }
-                        
-                        //on met a jour la cible du bot smart
-                        if(targetIdx != -1){
-                            gradYellow.update((int)(teamStats[targetIdx][0] / teamStats[targetIdx][2]), 
-                                              (int)(teamStats[targetIdx][1] / teamStats[targetIdx][2]));
-                        }
-                    }
+                    if(victor != null) victor.updateTarget(gradBlue, TeamColor.BLUE);
+                    if(luane != null) luane.updateTarget(gradYellow, TeamColor.YELLOW);
+                    if(youcef != null) youcef.updateTarget(gradGreen, TeamColor.GREEN);
 
                     for(int i= 0; i<test.getGridHeight(); i++){
                         for(int j = 0;j < test.getGridWidth(); j++){
@@ -174,11 +162,11 @@ public class LiquidWar extends Application{
                                 if(color == TeamColor.RED){
                                     thuanh.moveFighter(i, j, gradRed);
                                 }else if(color == TeamColor.BLUE){
-                                    victor.moveFighter(i, j, null);
+                                    if(victor != null) victor.moveFighter(i, j, gradBlue);
                                 }else if(color == TeamColor.GREEN){
-                                    youcef.moveFighter(i, j, null);
+                                    if(youcef != null) youcef.moveFighter(i, j, gradGreen);
                                 }else if(color == TeamColor.YELLOW){
-                                    luane.moveFighter(i, j, gradYellow);
+                                    if(luane != null) luane.moveFighter(i, j, gradYellow);
                                 }
                             }
                         }
