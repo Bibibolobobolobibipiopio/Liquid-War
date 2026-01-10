@@ -42,23 +42,24 @@ public class HumanPlayer extends Player{
                 }
             });
         } else {
+            stage.requestFocus();
             stage.setOnKeyPressed(e -> {
                 switch (e.getCode()) {
                     case Z:
                         System.out.println("dans z");
-                        if(y > 1) y -= 1;
+                        if(y >= 10) y -= 10;
                         break;
                     case Q:
                         System.out.println("dans Q");
-                        if(x > 1) x -= 1;
+                        if(x >= 10) x -= 10;
                         break;
                     case S:
                         System.out.println("dans S");
-                        if(y < LiquidWar.boardSize) y += 1;
+                        if(y < LiquidWar.boardSize) y += 10;
                         break;
                     case D:
                         System.out.println("dans D");
-                        if(x < LiquidWar.boardSize) x += 1;
+                        if(x < LiquidWar.boardSize) x += 10;
                         break;
                     default:
                         break;

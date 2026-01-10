@@ -2,6 +2,8 @@ package org.openjfx;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import org.openjfx.model.Board;
 import org.openjfx.model.Particle;
@@ -66,6 +68,8 @@ public class LiquidWar extends Application{
         this.players = new ArrayList<>();
         Player p1 = PlayerSelection.getHumanPlayer();
         this.players.add(p1);
+        Player p2 = PlayerSelection.getLocalPlayer();
+        this.players.add(p2);
     }
 
     private void startGame(List<String> botTypes){
@@ -140,16 +144,18 @@ public class LiquidWar extends Application{
             Scene gameScene = new Scene(root, 600, 600);
             primaryStage.setScene(gameScene);
             
-            Gradient gradRed = new Gradient(test, TeamColor.RED);
+            // Gradient gradRed = new Gradient(test, TeamColor.RED);
+            // Gradient gradBlue = new Gradient(test, TeamColor.BLUE);
             
-            Gradient gradBlue = (botTypes.size() >= 1 && botTypes.get(0).equals("Intelligent")) ? new Gradient(test, TeamColor.BLUE) : null;
+            // Gradient gradBlue = (botTypes.size() >= 1 && botTypes.get(0).equals("Intelligent")) ? new Gradient(test, TeamColor.BLUE) : null;
             Gradient gradGreen = (botTypes.size() >= 2 && botTypes.get(1).equals("Intelligent")) ? new Gradient(test, TeamColor.GREEN) : null;
             Gradient gradYellow = (botTypes.size() >= 3 && botTypes.get(2).equals("Intelligent")) ? new Gradient(test, TeamColor.YELLOW) : null;
             
             // Fighter thuanh = BotFactory.createPlayerBot(test);
             Fighter thuanh = new Fighter(test);
             
-            Fighter victor = (botTypes.size() >= 1) ? BotFactory.createFighter(botTypes.get(0), test) : null;
+            Fighter victor = new Fighter(test);
+            // Fighter victor = (botTypes.size() >= 1) ? BotFactory.createFighter(botTypes.get(0), test) : null;
             Fighter youcef = (botTypes.size() >= 2) ? BotFactory.createFighter(botTypes.get(1), test) : null;
             Fighter luane = (botTypes.size() >= 3) ? BotFactory.createFighter(botTypes.get(2), test) : null;
 
@@ -159,15 +165,31 @@ public class LiquidWar extends Application{
             //         gradRed.update((int)event.getY()/10, (int)event.getX()/10);
             //     }
             // });
-            GameController g = new GameController(board, players.get(0), TeamColor.RED, gradRed);
+            for(int i = 0; i < players.size(); i++){
+                GameController g = new GameController(board, players.get(i), TeamColor.values()[i], new Gradient(test, TeamColor.values()[i]));
+                controllers.add(g);
+            }
 
             AnimationTimer gameLoop = new AnimationTimer(){
                 private long lastUpdate = 0;
 
                 @Override
                 public void handle(long now){
-                    gradRed.update((int)(players.get(0).getY()/BoardView.pixelSize), (int)(players.get(0).getX()/BoardView.pixelSize));
-                    if(victor != null) victor.updateTarget(gradBlue, TeamColor.BLUE);
+                    ArrayList<Thread> pseudoPool = new ArrayList<>();
+                    for(GameController gc : controllers){
+                        Thread t = Thread.startVirtualThread(gc);
+                        pseudoPool.add(t);
+                    }
+                    try {
+                        for(Thread tmp : pseudoPool){
+                            tmp.join();
+                        }
+                    } catch (InterruptedException e) {
+                        // TODO Auto-generated catch block
+                        e.printStackTrace();
+                    }
+                    // gradRed.update((int)(players.get(0).getY()/BoardView.pixelSize), (int)(players.get(0).getX()/BoardView.pixelSize));
+                    // if(victor != null) victor.updateTarget(gradBlue, TeamColor.BLUE);
                     if(luane != null) luane.updateTarget(gradYellow, TeamColor.YELLOW);
                     if(youcef != null) youcef.updateTarget(gradGreen, TeamColor.GREEN);
 
@@ -177,9 +199,10 @@ public class LiquidWar extends Application{
                                 TeamColor color = test.getColorAt(i, j);
                                     
                                 if(color == TeamColor.RED){
-                                    thuanh.moveFighter(i, j, gradRed);
+                                    thuanh.moveFighter(i, j, controllers.get(0).getGradient());
                                 }else if(color == TeamColor.BLUE){
-                                    if(victor != null) victor.moveFighter(i, j, gradBlue);
+                                    victor.moveFighter(i, j, controllers.get(1).getGradient());
+                                    // if(victor != null) victor.moveFighter(i, j, gradBlue);
                                 }else if(color == TeamColor.GREEN){
                                     if(youcef != null) youcef.moveFighter(i, j, gradGreen);
                                 }else if(color == TeamColor.YELLOW){
