@@ -70,8 +70,14 @@ public class LiquidWar extends Application{
                     if(x < 10 && y < 10){
                         test.setParticleAt(x, y, new Particle(TeamColor.RED, 100));
                     }
-                    if(x > 20 && x < 40 && y > 20 && y < 40){
+                    if(x < 15 && y > 45){
                         test.setParticleAt(x,y,new Particle(TeamColor.BLUE, 100));
+                    }
+                    if(x > 45 && y < 15){
+                         test.setParticleAt(x, y, new Particle(TeamColor.YELLOW, 100));
+                    }
+                    if(x > 45 && y > 45){
+                         test.setParticleAt(x, y, new Particle(TeamColor.GREEN, 100));
                     }
                 }
             }
@@ -94,13 +100,16 @@ public class LiquidWar extends Application{
             primaryStage.setScene(gameScene);
             
             Gradient gradRed = new Gradient(test, TeamColor.RED);
+            Gradient gradYellow = new Gradient(test, TeamColor.YELLOW);
             
             Fighter thuanh = BotFactory.createSmartBot(test);
             Fighter victor = BotFactory.createRandomBot(test);
+            Fighter youcef = BotFactory.createFixedBot(test);
+            Fighter luane = BotFactory.createSmartBot(test);
 
             board.setOnMouseMoved(new EventHandler<MouseEvent>(){
                 @Override
-                public void handle(MouseEvent event){
+                public void handle(MouseEvent event){ 
                     gradRed.update((int)event.getY()/10, (int)event.getX()/10);
                 }
             });
@@ -110,6 +119,53 @@ public class LiquidWar extends Application{
 
                 @Override
                 public void handle(long now){
+        
+                    //tab pour les stats des teams: somme coord x, somme coord y, nb total des particules de la team
+                    long[][] teamStats = new long[TeamColor.values().length][3];
+
+                    //parcours la grille pour trouver les particules
+                    for(int x=0; x<test.getGridWidth(); x++){
+                        for(int y=0; y<test.getGridHeight(); y++){
+                            if(test.getParticleAt(x, y) != null){
+                                TeamColor c = test.getColorAt(x, y);
+                                int idx = c.ordinal(); //on recupere l'indice de la couluer
+                                teamStats[idx][0] += x;
+                                teamStats[idx][1] += y;
+                                teamStats[idx][2]++;
+                            }
+                        }
+                    }
+                    int yellowIdx = TeamColor.YELLOW.ordinal();
+                    
+                    if(teamStats[yellowIdx][2] > 0){
+                        double yX = (double)teamStats[yellowIdx][0] / teamStats[yellowIdx][2];
+                        double yY = (double)teamStats[yellowIdx][1] / teamStats[yellowIdx][2];
+                        
+                        double minDist = Double.MAX_VALUE;
+                        int targetIdx = -1; //indice de l'equipe cible
+                        
+                        //on compare avec toutes les autres equipes pour trouver la plus proche
+                        for(int i=0; i<teamStats.length; i++){
+                            if(i != yellowIdx && teamStats[i][2] > 0){
+                                double eX = (double)teamStats[i][0] / teamStats[i][2];
+                                double eY = (double)teamStats[i][1] / teamStats[i][2];
+                                
+                                double dist = Math.pow(yX - eX, 2) + Math.pow(yY - eY, 2);
+                                
+                                if(dist < minDist){
+                                    minDist = dist;
+                                    targetIdx = i;
+                                }
+                            }
+                        }
+                        
+                        //on met a jour la cible du bot smart
+                        if(targetIdx != -1){
+                            gradYellow.update((int)(teamStats[targetIdx][0] / teamStats[targetIdx][2]), 
+                                              (int)(teamStats[targetIdx][1] / teamStats[targetIdx][2]));
+                        }
+                    }
+
                     for(int i= 0; i<test.getGridHeight(); i++){
                         for(int j = 0;j < test.getGridWidth(); j++){
                             if(test.getParticleAt(i, j) != null){
@@ -119,6 +175,10 @@ public class LiquidWar extends Application{
                                     thuanh.moveFighter(i, j, gradRed);
                                 }else if(color == TeamColor.BLUE){
                                     victor.moveFighter(i, j, null);
+                                }else if(color == TeamColor.GREEN){
+                                    youcef.moveFighter(i, j, null);
+                                }else if(color == TeamColor.YELLOW){
+                                    luane.moveFighter(i, j, gradYellow);
                                 }
                             }
                         }
