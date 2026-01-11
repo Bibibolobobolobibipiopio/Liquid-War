@@ -104,26 +104,7 @@ public class LiquidWar extends Application{
         try{
             Board test = new Board(60,60);
 
-            //placement de murs et initialisation du plateau
-            for(int y = 2; y <= 6; y++){
-                test.addWall(15, y);
-                test.addWall(16, y);
-                test.addWall(17, y);
-            }
-
-            for(int dx = -1; dx <= 1; dx++){
-                test.addWall(11 + dx, 5);
-                test.addWall(11 + dx, 6);
-            }
-
-            for(int x = 4; x <= 8; x++){
-                test.addWall(x, 15);
-                test.addWall(x, 16);
-            }
-            for(int i = 0; i < test.getGridWidth(); i++){
-                test.addWall(i, 0);
-                test.addWall(i, test.getGridHeight() - 1);
-            }
+            //initialisation du plateau
             for(int x = 0; x < test.getGridWidth(); x++){
                 for(int y = 0; y < test.getGridHeight(); y++){
                     test.setParticleAt(x, y, null);
