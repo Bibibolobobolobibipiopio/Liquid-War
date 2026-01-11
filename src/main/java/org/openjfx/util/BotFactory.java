@@ -55,7 +55,7 @@ public class BotFactory{
         switch(type.toLowerCase()){
             case "fixed":
             case "fixe":
-                return createFixedBot(board);
+                // return createFixedBot(board);
             case "random":
             case "aléatoire":
             case "aleatoire":

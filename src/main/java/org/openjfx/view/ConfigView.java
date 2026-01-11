@@ -81,6 +81,7 @@ public class ConfigView extends BorderPane{
     private void updateBotSelectors(){
         botConfigContainer.getChildren().clear();
         botType.clear();
+    /*
         int nbPlayersValue = nbPlayers.getValue();
         int count = nbBots.getValue();
         String[] colors = {"Bleu", "Vert", "Jaune"};
@@ -116,6 +117,34 @@ public class ConfigView extends BorderPane{
                 row.getChildren().addAll(label, typeSelector);
                 botConfigContainer.getChildren().add(row);
             }
+        */
+
+        // if(nbBots.getItems().size() < 3 && nbPlayers.getValue() == 1){
+        //     nbBots.getItems().add(3);
+        //     nbBots.setValue(3);
+        // }
+        int count = nbBots.getValue();
+        //1er bot : bleu, 2eme : vert, 3eme : jaune
+        String[] colors = {"Bleu", "Vert", "Jaune"};
+        
+        for(int i = 0; i<count; i++){
+            if(nbPlayers.getValue() == 2 && i == 0){
+                i++;
+            }
+            if(nbPlayers.getValue() == 2 && nbBots.getValue() == 3){
+                nbBots.setValue(2);
+                continue;
+            }
+            HBox row = new HBox(10);
+            row.setAlignment(Pos.CENTER);
+            Label label = new Label("Bot " + colors[i] + " :");
+            ComboBox<String> typeSelector = new ComboBox<>();
+            typeSelector.getItems().addAll("Intelligent", "Aléatoire", "Fixe");
+            typeSelector.setValue("Intelligent");
+            
+            botType.add(typeSelector);
+            row.getChildren().addAll(label, typeSelector);
+            botConfigContainer.getChildren().add(row);
         }
     }
 

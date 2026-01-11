@@ -30,6 +30,11 @@ public class RandomStrategy extends SmartStrategy{
         updateRandomTarget();
     }
 
+    public RandomStrategy(){
+        super();
+        updateRandomTarget();
+    }
+
     /**
      * Déplace le bot vers la cible aléatoire, en changeant de cible toutes les 400ms.
      * @param board le plateau de jeu

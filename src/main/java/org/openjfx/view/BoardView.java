@@ -13,6 +13,7 @@ import javafx.scene.layout.StackPane;
 public class BoardView extends GridPane{
     /** Le modèle du plateau de jeu affiché. */
     private Board board;
+    public final static double pixelSize = 10;
 
     /**
      * Construit la vue du plateau à partir d'un modèle Board.
