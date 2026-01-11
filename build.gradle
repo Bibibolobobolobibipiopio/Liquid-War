@@ -14,7 +14,7 @@ javafx {
 }
 
 application {
-    mainClass = 'org.openjfx.liquidwar'
+    mainClass = 'org.openjfx.LiquidWar'
 }
 
 task myJavadocs(type: Javadoc) {
@@ -27,6 +27,7 @@ configurations {
 
 dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 task generateRestApiDocs(type: Javadoc) {
@@ -44,4 +45,9 @@ test {
 tasks.withType(Javadoc) {
     options.addStringOption('Xdoclint:none', '-quiet')
     failOnError = false
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 }
