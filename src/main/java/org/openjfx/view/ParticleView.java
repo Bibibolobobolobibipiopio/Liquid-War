@@ -8,10 +8,20 @@ import org.openjfx.model.Particle;
 import javafx.scene.layout.StackPane;
 
 
+
+/**
+ * Vue JavaFX représentant une particule sur le plateau de jeu.
+ * Permet d'afficher la couleur et l'énergie de la particule.
+ */
 public class ParticleView extends StackPane{
 
+    /** Modèle de la particule associée à cette vue. */
     Particle model;
-    
+
+    /**
+     * Construit la vue d'une particule à partir de son modèle.
+     * @param model la particule à afficher (peut être null pour une case vide)
+     */
     ParticleView(Particle model){
         setMinSize(10, 10);
         setMaxSize(10, 10);
@@ -24,6 +34,9 @@ public class ParticleView extends StackPane{
         }
     }
 
+    /**
+     * Met à jour l'affichage de la particule (couleur et énergie).
+     */
     public void update(){
         if(model == null){
             setStyle("-fx-background-color: #ffffffff;");

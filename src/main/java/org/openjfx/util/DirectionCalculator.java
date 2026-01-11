@@ -1,14 +1,24 @@
 package org.openjfx.util;
-import org.openjfx.model.InterestLevel;
-
 import java.util.EnumMap;
 import java.util.Map;
 
 import org.openjfx.model.Direction;
+import org.openjfx.model.InterestLevel;
 
+
+/**
+ * Calcule les directions possibles et leur niveau d'intérêt à partir d'une position donnée sur un gradient.
+ */
 public class DirectionCalculator {
 
-    //fonction qui calcule toutes les directions possibles depuis une position donnée
+    /**
+     * Évalue toutes les directions possibles depuis une position sur un gradient,
+     * et attribue un niveau d'intérêt à chaque direction.
+     * @param x la position x de départ
+     * @param y la position y de départ
+     * @param gradient la matrice des scores (plus bas = meilleur)
+     * @return une map Direction,InterestLevel pour chaque direction
+     */
     public Map<Direction, InterestLevel> eval(int x, int y, int[][] gradient){
         Map<Direction, InterestLevel> interests = new EnumMap<>(Direction.class);
 
@@ -42,6 +52,13 @@ public class DirectionCalculator {
         return interests;
     }
     
+    /**
+     * Calcule la direction principale (meilleur score) à partir d'une position sur le gradient.
+     * @param x la position x de départ
+     * @param y la position y de départ
+     * @param gradient la matrice des scores
+     * @return la meilleure direction, ou null si aucune n'est accessible
+     */
     private Direction calculateMainDirection(int x, int y, int[][] gradient){
         Direction bestDir = null;
         int bestScore = Integer.MAX_VALUE;
