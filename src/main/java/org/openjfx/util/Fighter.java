@@ -2,145 +2,57 @@ package org.openjfx.util;
 
 import org.openjfx.model.Board;
 import org.openjfx.model.TeamColor;
-import org.openjfx.model.Direction;
-import org.openjfx.model.InterestLevel;
-import org.openjfx.model.Particle;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-
+/**
+ * Représente un combattant (bot ou joueur) sur le plateau, contrôlé par une stratégie de déplacement.
+ */
 public class Fighter{
-    
+    /** Le plateau de jeu associé au combattant. */
     private Board board;
-    private DirectionCalculator dirCalc;
+    /** La stratégie de déplacement utilisée par ce combattant. */
+    private MovementStrategy strategy;
     
-    public Fighter(Board board){
+    /**
+     * Construit un combattant avec un plateau et une stratégie donnés.
+     * @param board le plateau de jeu
+     * @param strategy la stratégie de déplacement
+     */
+    public Fighter(Board board, MovementStrategy strategy){
         this.board = board;
-        this.dirCalc = new DirectionCalculator();
+        this.strategy = strategy;
     }
     
+    /**
+     * Construit un combattant joueur (utilise la SmartStrategy en mode joueur).
+     * @param board le plateau de jeu
+     */
+    public Fighter(Board board){
+        this(board, new SmartStrategy(true));
+    }
+    
+    /**
+     * Change la stratégie de déplacement du combattant.
+     * @param strategy la nouvelle stratégie
+     */
+    public void setStrategy(MovementStrategy strategy) {
+        this.strategy = strategy;
+    }
+    /**
+     * Met à jour la cible du bot si possible.
+     * @param grad le gradient à suivre
+     * @param myColor la couleur du combattant
+     */
+    public void updateTarget(Gradient grad, TeamColor myColor){
+        strategy.updateTarget(board, grad, myColor);
+    }
+
+    /**
+     * Déplace le combattant à la position (x, y) selon la stratégie et le gradient.
+     * @param x la position x
+     * @param y la position y
+     * @param grad le gradient à suivre
+     */
     public void moveFighter(int x, int y, Gradient grad){
-        if(!board.isInBounds(x, y)){
-            return;
-        }
-
-        Particle fighter = board.getParticleAt(x, y);
-        if(fighter ==null){
-            return;
-        }
-
-        TeamColor fighterTeam = fighter.getColor();
-        int[][] gradScore = grad.getScore();
-        
-        //on recup toutes les directions possibles
-        Map<Direction, InterestLevel> interests = dirCalc.eval(x, y, gradScore);
-        
-        //si a main direction est libre et qu'il y a personne dessus, on y va
-        Direction mainDir = findDirByInterest(interests, InterestLevel.MAIN);
-        if(mainDir != null && canMoveEmpty(fighter, x, y, mainDir)){
-            return;
-        }
-        
-        //il y a une direction GOOD avec personne dessus, on y va
-        List<Direction> goodDirs = findAllDirByInterest(interests, InterestLevel.GOOD);
-        for(Direction goodDir : goodDirs){
-            if(canMoveEmpty(fighter, x, y, goodDir)){
-                return;
-            }
-        }
-        
-        //direction acceptable avec personne dessus, on y va
-        List<Direction> acceptableDirs = findAllDirByInterest(interests, InterestLevel.ACCEPTABLE);
-        for(Direction accDir : acceptableDirs){
-            if(canMoveEmpty(fighter, x, y, accDir)){
-                return;
-            }
-        }
-        
-        //main direction mais y a un adversaire dessus, on attaque
-        if(mainDir != null && canAttack(fighter, x, y, mainDir, fighterTeam)){
-            return;
-        }
-        
-        //direction godd mais y a un adversaire dessus, on attaque
-        for(Direction goodDir : goodDirs){
-            if(canAttack(fighter, x, y, goodDir, fighterTeam)){
-                return;
-            }
-        }
-        
-        //main direction avec un coéquipier dessus, on regen
-        if(mainDir != null &&canHeal(fighter, x, y, mainDir, fighterTeam)){
-            return;
-        }
-    }
-    
-    //se deplacer sur une case vide
-    private boolean canMoveEmpty(Particle fighter, int x, int y, Direction dir){
-        int newX = x+dir.getX();
-        int newY = y+dir.getY();
-        
-        if(board.isInBounds(newX, newY) &&board.isAvailable(newX, newY)){
-            board.setParticleAt(newX, newY, fighter);
-            board.setParticleAt(x, y, null);
-            return true;
-        }
-        return false;
-    }
-    
-    //attaque l'adversaire
-    private boolean canAttack(Particle attacker, int x, int y, Direction dir, TeamColor attackerColor){
-        int newX = x + dir.getX();
-        int newY = y + dir.getY();
-        
-        if(board.isInBounds(newX, newY) && !board.isWall(newX, newY)){
-            Particle target = board.getParticleAt(newX, newY);
-            if(target !=null && target.getColor() !=attackerColor){
-                attacker.attack(target);
-                //on change de position si la cible s'est fait tuée
-                if(target.getColor() == attackerColor) {
-                    board.setParticleAt(newX, newY, attacker);
-                    board.setParticleAt(x, y, target);
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-    
-    private boolean canHeal(Particle healer,int x,int y,Direction dir, TeamColor healerColor){
-        int newX = x+dir.getX();
-        int newY = y+dir.getY();
-        
-        if(board.isInBounds(newX,newY) && !board.isWall(newX, newY)){
-            Particle mate = board.getParticleAt(newX, newY);
-            if(mate != null && mate.getColor() ==healerColor){
-                healer.regen(mate);
-                return true;
-            }
-        }
-        return false;
-    }
-    
-    //pour trouver la premiere direction associée au level of interest
-    private Direction findDirByInterest(Map<Direction,InterestLevel> interests, InterestLevel level){
-        for(Direction dir : Direction.values()){
-            if(interests.getOrDefault(dir, InterestLevel.IMPOSSIBLE) ==level){
-                return dir;
-            }
-        }
-        return null;
-    }
-    
-    //liste toutes les directions asoociées au level of interest
-    private List<Direction> findAllDirByInterest(Map<Direction,InterestLevel> interests, InterestLevel level){
-        List<Direction> directions = new ArrayList<>();
-        for(Direction dir : Direction.values()){
-            if(interests.getOrDefault(dir,InterestLevel.IMPOSSIBLE) ==level){
-                directions.add(dir);
-            }
-        }
-        return directions;
+        strategy.move(board, x, y, grad);
     }
 }
